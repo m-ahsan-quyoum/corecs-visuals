@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="Preview of an interactive Computer Science visualizer">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E5E7EB" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="#FAFAF7"/>
+  <rect width="960" height="600" fill="url(#grid)" opacity="0.7"/>
+
+  <!-- Left Visual Canvas Panel -->
+  <rect x="32" y="32" width="584" height="536" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="56" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#555555" letter-spacing="0.04em">STEP-BY-STEP VISUALIZATION</text>
+  <rect x="502" y="48" width="90" height="28" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="547" y="67" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#2563EB">Step 4 of 7</text>
+
+  <!-- Graph Edges -->
+  <g stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round">
+    <line x1="150" y1="180" x2="290" y2="140"/>
+    <line x1="150" y1="180" x2="240" y2="300"/>
+    <line x1="290" y1="140" x2="430" y2="190"/>
+    <line x1="240" y1="300" x2="410" y2="330"/>
+    <line x1="430" y1="190" x2="520" y2="280"/>
+    <line x1="410" y1="330" x2="520" y2="280"/>
+  </g>
+  <!-- Active Highlighted Path -->
+  <g stroke="#2563EB" stroke-width="4" stroke-linecap="round">
+    <line x1="150" y1="180" x2="290" y2="140"/>
+    <line x1="290" y1="140" x2="430" y2="190"/>
+    <line x1="430" y1="190" x2="520" y2="280"/>
+  </g>
+
+  <!-- Graph Nodes -->
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+    <circle cx="150" cy="180" r="24" fill="#2563EB"/>
+    <text x="150" y="186" fill="#FFFFFF">A</text>
+
+    <circle cx="290" cy="140" r="24" fill="#2563EB"/>
+    <text x="290" y="146" fill="#FFFFFF">B</text>
+
+    <circle cx="430" cy="190" r="24" fill="#1D4ED8"/>
+    <circle cx="430" cy="190" r="32" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="430" y="196" fill="#FFFFFF">C</text>
+
+    <circle cx="520" cy="280" r="24" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+    <text x="520" y="286" fill="#2563EB">D</text>
+
+    <circle cx="240" cy="300" r="22" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+    <text x="240" y="306" fill="#111111">E</text>
+
+    <circle cx="410" cy="330" r="22" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+    <text x="410" y="336" fill="#111111">F</text>
+  </g>
+
+  <!-- Bottom Array Bars inside Canvas -->
+  <rect x="56" y="408" width="536" height="136" rx="10" fill="#FAFAF7" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="76" y="434" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#555555">LIVE STATE COMPARISON</text>
+  <g transform="translate(86, 452)">
+    <rect x="0" y="40" width="38" height="36" rx="4" fill="#CBD5E1"/>
+    <rect x="50" y="22" width="38" height="54" rx="4" fill="#CBD5E1"/>
+    <rect x="100" y="50" width="38" height="26" rx="4" fill="#93C5FD"/>
+    <rect x="150" y="12" width="38" height="64" rx="4" fill="#2563EB"/>
+    <rect x="200" y="30" width="38" height="46" rx="4" fill="#2563EB"/>
+    <rect x="250" y="6" width="38" height="70" rx="4" fill="#1D4ED8"/>
+    <rect x="300" y="38" width="38" height="38" rx="4" fill="#CBD5E1"/>
+    <rect x="350" y="18" width="38" height="58" rx="4" fill="#93C5FD"/>
+    <rect x="400" y="26" width="38" height="50" rx="4" fill="#CBD5E1"/>
+    <rect x="450" y="44" width="38" height="32" rx="4" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Right Theory + Live Graph Side Panel -->
+  <rect x="640" y="32" width="288" height="264" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="664" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#555555" letter-spacing="0.04em">THEORY NOTE</text>
+  <rect x="664" y="90" width="160" height="12" rx="4" fill="#111111"/>
+  <rect x="664" y="118" width="236" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="664" y="136" width="212" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="664" y="154" width="228" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="664" y="182" width="240" height="84" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="680" y="208" font-family="Consolas, monospace" font-size="12" fill="#1D4ED8">visit(node.C)</text>
+  <text x="680" y="228" font-family="Consolas, monospace" font-size="12" fill="#111111">queue.push(neighbors)</text>
+  <text x="680" y="248" font-family="Consolas, monospace" font-size="12" fill="#555555">// highlight shortest edge</text>
+
+  <!-- Live Chart Card -->
+  <rect x="640" y="320" width="288" height="248" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="664" y="356" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#555555" letter-spacing="0.04em">LIVE GRAPH</text>
+  <line x1="668" y1="524" x2="900" y2="524" stroke="#E5E7EB" stroke-width="1.5"/>
+  <line x1="668" y1="388" x2="668" y2="524" stroke="#E5E7EB" stroke-width="1.5"/>
+  <path d="M 668 518 Q 740 508 790 472 T 896 392" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 668 518 L 896 458" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <circle cx="790" cy="472" r="5" fill="#2563EB"/>
+  <circle cx="896" cy="392" r="5" fill="#1D4ED8"/>
+
+  <!-- Playhint Strip -->
+  <rect x="330" y="576" width="300" height="4" rx="2" fill="#E5E7EB"/>
+  <rect x="330" y="576" width="168" height="4" rx="2" fill="#2563EB"/>
+</svg>

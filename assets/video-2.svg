@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" aria-label="Instagram video cover: live graphs beside theory">
+  <rect width="360" height="450" fill="#F3F4F6"/>
+  <rect x="28" y="84" width="304" height="212" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <line x1="60" y1="256" x2="300" y2="256" stroke="#E5E7EB" stroke-width="1.5"/>
+  <line x1="60" y1="120" x2="60" y2="256" stroke="#E5E7EB" stroke-width="1.5"/>
+  <path d="M 60 250 Q 130 242 185 198 T 298 124" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 60 250 L 298 178" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <circle cx="185" cy="198" r="7" fill="#2563EB"/>
+  <circle cx="298" cy="124" r="7" fill="#1D4ED8"/>
+  <text x="28" y="48" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#2563EB" letter-spacing="0.06em">CORECS.VISUALS</text>
+  <text x="28" y="366" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#111111">Why visuals</text>
+  <text x="28" y="396" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#111111">make logic click</text>
+  <rect x="28" y="414" width="64" height="4" rx="2" fill="#2563EB"/>
+</svg>

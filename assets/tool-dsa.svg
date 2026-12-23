@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="DSA Visualizer thumbnail showing interactive tree and array animations">
+  <rect width="640" height="380" fill="#FAFAF7"/>
+  <rect x="24" y="24" width="390" height="332" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect x="434" y="24" width="182" height="156" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect x="434" y="200" width="182" height="156" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <!-- Binary Tree -->
+  <g stroke="#CBD5E1" stroke-width="2.5">
+    <line x1="219" y1="90" x2="128" y2="165"/>
+    <line x1="219" y1="90" x2="310" y2="165"/>
+    <line x1="128" y1="165" x2="80" y2="245"/>
+    <line x1="128" y1="165" x2="176" y2="245"/>
+    <line x1="310" y1="165" x2="262" y2="245"/>
+    <line x1="310" y1="165" x2="358" y2="245"/>
+  </g>
+  <g stroke="#2563EB" stroke-width="3.5">
+    <line x1="219" y1="90" x2="310" y2="165"/>
+    <line x1="310" y1="165" x2="262" y2="245"/>
+  </g>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+    <circle cx="219" cy="90" r="20" fill="#2563EB"/>
+    <text x="219" y="95" fill="#FFFFFF">42</text>
+    <circle cx="128" cy="165" r="18" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+    <text x="128" y="170" fill="#111111">18</text>
+    <circle cx="310" cy="165" r="18" fill="#2563EB"/>
+    <text x="310" y="170" fill="#FFFFFF">64</text>
+    <circle cx="80" cy="245" r="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="80" y="250" fill="#555555">9</text>
+    <circle cx="176" cy="245" r="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="176" y="250" fill="#555555">27</text>
+    <circle cx="262" cy="245" r="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+    <text x="262" y="250" fill="#2563EB">51</text>
+    <circle cx="358" cy="245" r="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="358" y="250" fill="#555555">79</text>
+  </g>
+
+  <!-- Step bars -->
+  <g transform="translate(64, 294)">
+    <rect x="0" y="20" width="28" height="22" rx="4" fill="#CBD5E1"/>
+    <rect x="38" y="8" width="28" height="34" rx="4" fill="#93C5FD"/>
+    <rect x="76" y="26" width="28" height="16" rx="4" fill="#CBD5E1"/>
+    <rect x="114" y="0" width="28" height="42" rx="4" fill="#2563EB"/>
+    <rect x="152" y="14" width="28" height="28" rx="4" fill="#2563EB"/>
+    <rect x="190" y="6" width="28" height="36" rx="4" fill="#1D4ED8"/>
+    <rect x="228" y="18" width="28" height="24" rx="4" fill="#CBD5E1"/>
+    <rect x="266" y="28" width="28" height="14" rx="4" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Side Theory Card -->
+  <text x="454" y="56" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#555555">THEORY PANEL</text>
+  <rect x="454" y="72" width="110" height="8" rx="4" fill="#111111"/>
+  <rect x="454" y="92" width="142" height="7" rx="3.5" fill="#CBD5E1"/>
+  <rect x="454" y="108" width="126" height="7" rx="3.5" fill="#CBD5E1"/>
+  <rect x="454" y="128" width="142" height="32" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="466" y="148" font-family="Consolas, monospace" font-size="11" fill="#1D4ED8">key &lt; node.val</text>
+
+  <!-- Side Live Graph Card -->
+  <text x="454" y="232" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#555555">LIVE GRAPH</text>
+  <line x1="454" y1="330" x2="594" y2="330" stroke="#E5E7EB" stroke-width="1.5"/>
+  <line x1="454" y1="252" x2="454" y2="330" stroke="#E5E7EB" stroke-width="1.5"/>
+  <path d="M 454 326 Q 510 318 540 294 T 594 252" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="540" cy="294" r="4" fill="#2563EB"/>
+</svg>

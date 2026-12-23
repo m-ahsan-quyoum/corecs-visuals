@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CoreCs.visuals | Real Problems, Visual Solutions</title>
+  <meta name="description" content="Interactive Computer Science tools, visualizations, and practical solutions that help you understand, build, and solve real problems. New tool every weekend.">
+  <meta name="theme-color" content="#FAFAF7">
+
+  <!-- Social preview (Open Graph & Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CoreCs.visuals">
+  <meta property="og:title" content="CoreCs.visuals | Real Problems, Visual Solutions">
+  <meta property="og:description" content="Interactive Computer Science tools, visualizations, and practical solutions that help you understand, build, and solve.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CoreCs.visuals | Real Problems, Visual Solutions">
+  <meta name="twitter:description" content="Interactive Computer Science tools, visualizations, and practical solutions that help you understand, build, and solve.">
+  <meta name="twitter:image" content="assets/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+  <!-- Google Fonts: Merriweather (headings) and Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+
+  <!-- Mark JS availability before first paint so content stays visible if JS fails -->
+  <script>
+    document.documentElement.classList.add('js-enabled');
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="CoreCs.visuals home">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#111111"></rect>
+          <line x1="18" y1="22" x2="32" y2="16" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="18" y1="22" x2="18" y2="42" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="18" y1="42" x2="32" y2="48" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="32" y1="16" x2="46" y2="22" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="32" y1="48" x2="46" y2="42" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"></line>
+          <circle cx="18" cy="22" r="5" fill="#FFFFFF"></circle>
+          <circle cx="18" cy="42" r="5" fill="#FFFFFF"></circle>
+          <circle cx="32" cy="16" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="32" cy="48" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="46" cy="22" r="4.5" fill="#93C5FD"></circle>
+          <circle cx="46" cy="42" r="4.5" fill="#93C5FD"></circle>
+        </svg>
+        <span class="brand-text">CoreCs.visuals</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#tools">Tools</a></li>
+          <li><a class="nav-link" href="#suggest">Suggest</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary btn-nav" href="#tools">Explore Tools</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#tools">Tools</a></li>
+          <li><a class="mobile-nav-link" href="#suggest">Suggest</a></li>
+          <li><a class="mobile-nav-link" href="#about">About</a></li>
+          <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <a class="btn btn-primary btn-full mobile-cta" href="#tools">Explore Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-line" style="--hero-delay: 0ms;">New tool every weekend · Daily videos on Instagram</p>
+          <h1 class="hero-title">
+            <span class="hero-line-mask"><span class="hero-line" style="--hero-delay: 80ms;">Real Problems.</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-title-accent" style="--hero-delay: 200ms;">Visual Solutions.</span></span>
+          </h1>
+          <p class="hero-subtitle hero-line" style="--hero-delay: 320ms;">
+            Interactive Computer Science tools and practical solutions that help you understand, build and solve.
+          </p>
+          <div class="btn-group hero-line" style="--hero-delay: 420ms;">
+            <a class="btn btn-primary" href="#tools">Explore Tools</a>
+            <a class="btn btn-secondary" href="#suggest">Suggest a Problem</a>
+          </div>
+        </div>
+
+        <div class="hero-media hero-line" style="--hero-delay: 260ms;">
+          <div class="media-frame">
+            <div class="media-chrome" aria-hidden="true">
+              <span class="chrome-dot"></span>
+              <span class="chrome-dot"></span>
+              <span class="chrome-dot"></span>
+              <span class="chrome-label">CoreCs.visuals — Sample Preview</span>
+            </div>
+            <div class="media-viewport">
+              <video
+                id="hero-demo-video"
+                class="demo-video"
+                muted
+                autoplay
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/demo-poster.svg"
+                aria-label="Sample preview showing an illustrative graph and linked-list node visualization"
+                hidden
+              ></video>
+              <img
+                id="hero-demo-fallback"
+                class="demo-fallback"
+                src="assets/demo-poster.svg"
+                alt="Sample Preview showing illustrative A to F graph and linked-list nodes, state comparison bars, and live graph panel"
+                width="960"
+                height="600"
+              >
+            </div>
+            <p class="media-caption">Sample Preview (Graph / Linked-List Nodes &amp; Live State)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Tool: DSA Visualizer -->
+    <section class="section section-surface" id="featured" aria-labelledby="featured-title">
+      <div class="container featured-grid">
+        <div class="featured-content">
+          <p class="eyebrow reveal" style="--reveal-delay: 0ms;">Featured Tool</p>
+          <h2 class="section-title reveal" id="featured-title" style="--reveal-delay: 80ms;">See every concept in action.</h2>
+          <p class="section-lead reveal" style="--reveal-delay: 160ms;">
+            Our DSA Visualizer turns complex steps into clear, interactive visuals right inside your browser.
+          </p>
+
+          <ul class="feature-list reveal" style="--reveal-delay: 240ms;">
+            <li>
+              <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Concepts explained step by step</span>
+            </li>
+            <li>
+              <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Graphical animations</span>
+            </li>
+            <li>
+              <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Live graphs in a side panel</span>
+            </li>
+            <li>
+              <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Theory beside each visual</span>
+            </li>
+            <li>
+              <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Works offline in any browser</span>
+            </li>
+            <li>
+              <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>No install or sign-up</span>
+            </li>
+          </ul>
+
+          <div class="featured-actions-wrap">
+            <div class="btn-group reveal" style="--reveal-delay: 320ms;">
+              <a
+                class="btn btn-primary"
+                href="tools/dsa-visualizer.html"
+                data-track-tool="dsa-visualizer"
+                data-track-action="open-featured"
+              >
+                Open in Browser
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="tools/dsa-visualizer.html"
+                download="dsa-visualizer.html"
+                data-track-tool="dsa-visualizer"
+                data-track-action="download-featured"
+              >
+                Download
+              </a>
+            </div>
+            <p class="helper-note reveal" style="--reveal-delay: 380ms;">
+              Opening from Instagram? Use “Open in Browser” for the smoothest experience, or open in your phone browser to save the offline file.
+            </p>
+          </div>
+        </div>
+
+        <div class="featured-visual reveal" style="--reveal-delay: 160ms;">
+          <figure class="preview-card">
+            <img
+              src="assets/tool-dsa.svg"
+              alt="Sample Preview of DSA Visualizer showing illustrative nodes, array states, theory notes, and live graph panel"
+              width="640"
+              height="380"
+              loading="lazy"
+            >
+            <figcaption class="preview-caption">Sample Preview (Graph / Linked-List Nodes &amp; Live State)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tools and Solutions -->
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow reveal" style="--reveal-delay: 0ms;">Tools and Solutions</p>
+          <h2 class="section-title reveal" id="tools-title" style="--reveal-delay: 80ms;">Interactive tools built to solve real problems.</h2>
+          <p class="section-lead reveal" id="tools-lead" style="--reveal-delay: 160ms;">
+            Every tool runs offline in your browser and has a direct link you can save or share.
+          </p>
+        </div>
+
+        <div class="search-bar reveal" id="tool-search-bar" style="--reveal-delay: 220ms;" hidden>
+          <label class="sr-only" for="tool-search">Search tools and solutions</label>
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="tool-search"
+            class="search-input"
+            placeholder="Search tools or describe a problem..."
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            id="search-clear"
+            class="search-clear"
+            aria-label="Clear search"
+            hidden
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="tools-results-region">
+          <div class="tool-shelf" id="new-week-shelf" hidden>
+            <div class="shelf-head">
+              <h3 class="shelf-title reveal" style="--reveal-delay: 0ms;">New This Week</h3>
+              <span class="shelf-meta reveal" style="--reveal-delay: 80ms;">Updated every weekend</span>
+            </div>
+            <div class="tool-row" id="new-this-week-row" role="list" aria-label="New tools released this week"></div>
+          </div>
+
+          <div class="tool-shelf" id="all-tools-shelf">
+            <div class="shelf-head">
+              <h3 class="shelf-title reveal" id="all-tools-heading" style="--reveal-delay: 0ms;">Available Tools</h3>
+              <span class="shelf-meta reveal" id="all-tools-count" style="--reveal-delay: 80ms;"></span>
+            </div>
+            <div class="tool-row" id="all-tools-row" role="list" aria-label="Available tools and upcoming releases"></div>
+          </div>
+
+          <div class="upcoming-strip reveal" id="upcoming-tools-strip" style="--reveal-delay: 120ms;">
+            <div class="upcoming-strip-head">
+              <h3 class="upcoming-strip-title">Upcoming Tools Queue</h3>
+              <p class="upcoming-strip-note">Planned weekend releases — open to any CS topic or real-life problem you suggest.</p>
+            </div>
+            <ul class="upcoming-list">
+              <li>
+                <span class="upcoming-dot" aria-hidden="true"></span>
+                <span><strong>Sorting Visualizer</strong> — step-by-step comparisons and swaps</span>
+              </li>
+              <li>
+                <span class="upcoming-dot" aria-hidden="true"></span>
+                <span><strong>Linked Lists &amp; Stack</strong> — live pointer updates and push/pop state</span>
+              </li>
+              <li>
+                <span class="upcoming-dot" aria-hidden="true"></span>
+                <span><strong>Graph BFS/DFS</strong> — queue, stack, and traversal path playback</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="empty-search" id="empty-search" hidden role="status" aria-live="polite">
+          <p class="empty-search-title">No tool for this yet. Tell us your problem.</p>
+          <p class="empty-search-copy">We build practical tools from real questions sent by learners and visitors.</p>
+          <a class="btn btn-primary" href="#suggest">Suggest a Problem</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How It Works -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow reveal" style="--reveal-delay: 0ms;">Simple Journey</p>
+          <h2 class="section-title reveal" id="how-title" style="--reveal-delay: 80ms;">From video to working tool in seconds.</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card reveal" style="--reveal-delay: 0ms;">
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3 class="step-title">Watch the video</h3>
+            <p class="step-copy">See a Computer Science concept or real problem broken down visually in a short Instagram video.</p>
+          </li>
+          <li class="step-card reveal" style="--reveal-delay: 120ms;">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3 class="step-title">Comment or DM</h3>
+            <p class="step-copy">Send the keyword mentioned in the video and receive an automatic DM with the direct tool link.</p>
+          </li>
+          <li class="step-card reveal" style="--reveal-delay: 240ms;">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3 class="step-title">Open your tool</h3>
+            <p class="step-copy">Land right on that exact tool on this site, run it in your browser, and join WhatsApp for weekly releases.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Suggest a Problem -->
+    <section class="section section-surface" id="suggest" aria-labelledby="suggest-title">
+      <div class="container suggest-layout">
+        <div class="suggest-copy">
+          <p class="eyebrow reveal" style="--reveal-delay: 0ms;">Suggest a Problem</p>
+          <h2 class="section-title reveal" id="suggest-title" style="--reveal-delay: 80ms;">Got a problem? Let’s solve it.</h2>
+          <p class="section-lead reveal" style="--reveal-delay: 160ms;">
+            Stuck on a concept, repetitive workflow, or practical problem that a visual tool could simplify? Send it over and it could become next weekend’s release.
+          </p>
+        </div>
+
+        <form class="suggest-form card reveal" id="suggest-form" novalidate style="--reveal-delay: 180ms;">
+          <div class="form-field">
+            <label class="form-label" for="visitor-name">Your name</label>
+            <input
+              class="form-input"
+              type="text"
+              id="visitor-name"
+              name="visitorName"
+              placeholder="Enter your name"
+              autocomplete="name"
+              aria-describedby="name-error"
+              required
+            >
+            <p class="form-error" id="name-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="problem-text">What problem should we solve?</label>
+            <textarea
+              class="form-textarea"
+              id="problem-text"
+              name="problemText"
+              rows="4"
+              placeholder="Describe the topic, task, or real-life problem you want turned into a visual tool..."
+              aria-describedby="problem-error"
+              required
+            ></textarea>
+            <p class="form-error" id="problem-error" role="alert" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.67-1.39 1.29-1.92 1.36-.49.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.55-1.16-2.95 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"></path>
+            </svg>
+            <span>Send on WhatsApp</span>
+          </button>
+
+          <p class="form-status" id="suggest-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 8. Free Open Access -->
+    <section class="section" id="plans" aria-labelledby="plans-title">
+      <div class="container">
+        <div class="open-access-card reveal" style="--reveal-delay: 0ms;">
+          <div class="open-access-main">
+            <span class="badge badge-free">Free Open Access</span>
+            <h2 class="section-title" id="plans-title">Free to learn. Ready to run offline.</h2>
+            <p class="section-lead">
+              Every tool currently released on CoreCs.visuals is free to open in your browser or save as a single offline HTML file — no account, paywall, or install required.
+            </p>
+            <ul class="plan-list open-access-list">
+              <li>All published interactive tools</li>
+              <li>Direct browser launch with no sign-up</li>
+              <li>Single-file offline HTML downloads</li>
+              <li>Early beta updates via the WhatsApp Channel</li>
+            </ul>
+          </div>
+          <div class="open-access-actions">
+            <a class="btn btn-primary btn-full" href="#tools">Explore Free Tools</a>
+            <a
+              class="btn btn-secondary btn-full"
+              href="#community"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-config-href="WHATSAPP_CHANNEL_URL"
+              data-track-tool="open-access-channel"
+              data-track-action="join-beta"
+            >
+              Join Channel for Early Beta
+            </a>
+            <p class="helper-note">New weekend releases and beta test links are shared first on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Community -->
+    <section class="section section-surface" id="community" aria-labelledby="community-title">
+      <div class="container">
+        <div class="community-card reveal" style="--reveal-delay: 0ms;">
+          <div class="community-copy">
+            <p class="eyebrow">Community</p>
+            <h2 class="section-title" id="community-title">Join the CoreCs.visuals WhatsApp Channel</h2>
+            <p class="section-lead">
+              Get direct links to new weekend tools, visual learning updates, and behind-the-scenes builds straight on WhatsApp.
+            </p>
+          </div>
+          <div class="community-action">
+            <a
+              class="btn btn-primary btn-icon"
+              href="#contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-config-href="WHATSAPP_CHANNEL_URL"
+              data-track-tool="whatsapp-channel"
+              data-track-action="join-channel"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.67-1.39 1.29-1.92 1.36-.49.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.55-1.16-2.95 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"></path>
+              </svg>
+              <span>Join WhatsApp Channel</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-bio">
+          <p class="eyebrow reveal" style="--reveal-delay: 0ms;">About the Developer</p>
+          <h2 class="section-title reveal" id="about-title" style="--reveal-delay: 80ms;">
+            Founder &amp; Builder — <span id="owner-name">Muhammad Ahsan</span>
+          </h2>
+          <p class="section-lead reveal" style="--reveal-delay: 160ms;">
+            I am a BS Computer Science student building CoreCs.visuals to create practical, single-file offline visual tools for CS students and anyone trying to understand complex ideas through clear interaction.
+          </p>
+          <h3 class="mini-heading reveal" style="--reveal-delay: 220ms;">Skills</h3>
+          <ul class="skills-list reveal" style="--reveal-delay: 260ms;">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>AI-assisted development</li>
+          </ul>
+        </div>
+
+        <div class="about-projects">
+          <h3 class="mini-heading reveal" style="--reveal-delay: 80ms;">Selected Projects</h3>
+          <div class="project-list">
+            <article class="project-card reveal" style="--reveal-delay: 140ms;">
+              <div class="project-head">
+                <h4 class="project-title">DSA Visualizer</h4>
+                <span class="badge badge-free">Single HTML</span>
+              </div>
+              <p class="project-copy">An interactive browser tool pairing step-by-step animations, live graphs, and side-by-side theory with offline support.</p>
+              <a class="text-link" href="#dsa-visualizer">View tool</a>
+            </article>
+
+            <article class="project-card reveal" style="--reveal-delay: 240ms;">
+              <div class="project-head">
+                <h4 class="project-title">CoreCs.visuals Website</h4>
+                <span class="badge badge-free">Front-End</span>
+              </div>
+              <p class="project-copy">Mobile-first showcase and tool hub designed for fast loading, smooth scroll reveals, direct tool linking, and Instagram in-app browsing.</p>
+              <a class="text-link" href="#tools">Browse tools</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Contact -->
+    <section class="section section-surface" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow reveal" style="--reveal-delay: 0ms;">Contact</p>
+          <h2 class="section-title reveal" id="contact-title" style="--reveal-delay: 80ms;">Reach out directly.</h2>
+          <p class="section-lead reveal" style="--reveal-delay: 160ms;">
+            Tap any card below to call, send a message, collaborate on a project, or follow daily releases.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <a class="contact-card reveal" id="contact-phone" href="tel:" style="--reveal-delay: 0ms;" data-track-tool="contact-phone" data-track-action="call">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value" id="contact-phone-text">+00 000 000 0000</span>
+            </span>
+          </a>
+
+          <a class="contact-card reveal" id="contact-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="--reveal-delay: 80ms;" data-track-tool="contact-whatsapp" data-track-action="chat">
+            <span class="contact-icon contact-icon-wa" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.67-1.39 1.29-1.92 1.36-.49.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.55-1.16-2.95 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"></path>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <span class="contact-label">WhatsApp</span>
+              <span class="contact-value" id="contact-whatsapp-text">Start a direct chat</span>
+            </span>
+          </a>
+
+          <a class="contact-card reveal" id="contact-email" href="mailto:" style="--reveal-delay: 160ms;" data-track-tool="contact-email" data-track-action="email">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <span class="contact-label">Email</span>
+              <span class="contact-value" id="contact-email-text">hello@example.com</span>
+            </span>
+          </a>
+
+          <a class="contact-card reveal" id="contact-instagram" href="https://www.instagram.com/corecs.visuals/" target="_blank" rel="noopener noreferrer" style="--reveal-delay: 240ms;" data-config-href="INSTAGRAM_URL" data-track-tool="contact-instagram" data-track-action="visit">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <span class="contact-label">Instagram</span>
+              <span class="contact-value">@CoreCs.visuals</span>
+            </span>
+          </a>
+
+          <a class="contact-card reveal" id="contact-channel" href="#" target="_blank" rel="noopener noreferrer" style="--reveal-delay: 320ms;" data-config-href="WHATSAPP_CHANNEL_URL" data-track-tool="contact-channel" data-track-action="join">
+            <span class="contact-icon contact-icon-wa" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <span class="contact-label">WhatsApp Channel</span>
+              <span class="contact-value">Follow weekly tool updates</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#111111"></rect>
+            <line x1="18" y1="22" x2="32" y2="16" stroke="#60A5FA" stroke-width="2.5"></line>
+            <line x1="18" y1="22" x2="18" y2="42" stroke="#93C5FD" stroke-width="2.5"></line>
+            <line x1="32" y1="16" x2="46" y2="22" stroke="#60A5FA" stroke-width="2.5"></line>
+            <circle cx="18" cy="22" r="5" fill="#FFFFFF"></circle>
+            <circle cx="18" cy="42" r="5" fill="#FFFFFF"></circle>
+            <circle cx="32" cy="16" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="46" cy="22" r="4.5" fill="#93C5FD"></circle>
+          </svg>
+          <span class="brand-text">CoreCs.visuals</span>
+        </a>
+        <p class="footer-tagline">Real problems turned into clear, visual Computer Science solutions.</p>
+      </div>
+
+      <nav aria-label="Footer quick links">
+        <ul class="footer-links">
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#suggest">Suggest</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-socials">
+        <a
+          class="social-link"
+          href="https://www.instagram.com/corecs.visuals/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="CoreCs.visuals on Instagram"
+          data-config-href="INSTAGRAM_URL"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a
+          class="social-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="CoreCs.visuals WhatsApp Channel"
+          data-config-href="WHATSAPP_CHANNEL_URL"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.67-1.39 1.29-1.92 1.36-.49.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.55-1.16-2.95 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"></path>
+          </svg>
+        </a>
+        <a
+          class="social-link"
+          href="mailto:"
+          aria-label="Send an email to CoreCs.visuals"
+          id="footer-email"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">&copy; <span id="current-year">2026</span> CoreCs.visuals. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    class="floating-wa"
+    id="floating-wa"
+    href="#contact"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with CoreCs.visuals on WhatsApp"
+    data-track-tool="floating-whatsapp"
+    data-track-action="chat"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.67-1.39 1.29-1.92 1.36-.49.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.13-4.88-4.32-.14-.19-1.16-1.55-1.16-2.95 0-1.4.74-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .41-.07.64.49.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.58.17.28.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.29 1.41.28.14.45.12.62-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.64-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.69-.17 1.36z"></path>
+    </svg>
+  </a>
+
+  <!-- Toast notification for copy-link action -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (ordered cleanly, no frameworks or build step) -->
+  <script src="js/config.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

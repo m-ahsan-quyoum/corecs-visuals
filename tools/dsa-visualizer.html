@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DSA Visual Explorer — Interactive Data Structures &amp; Algorithms</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --surface-3: #283548;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --pink: #ec4899;
+    --teal: #14b8a6;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .header-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #0b1120;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .header-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-weight: 600;
+  }
+
+  /* Topic Navigation */
+  nav.topic-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    overflow-x: auto;
+  }
+  .nav-track {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+  }
+
+  /* Main Layout */
+  main {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+  .topic-panel {
+    display: none;
+  }
+  .topic-panel.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 980px) {
+    .topic-panel.active {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .card-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-sub {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 12px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  input[type="text"], input[type="number"], select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    outline: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--accent);
+  }
+  button.btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  button.btn:hover { opacity: 0.92; }
+  button.btn:active { transform: scale(0.97); }
+  button.btn-green { background: #16a34a; }
+  button.btn-amber { background: #d97706; }
+  button.btn-red { background: #dc2626; }
+  button.btn-purple { background: #7c3aed; }
+  button.btn-teal { background: #0d9488; }
+  button.btn-slate { background: #334155; color: #e2e8f0; }
+
+  /* Sub-tabs inside a topic */
+  .subtabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .subtab-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .subtab-btn.active {
+    background: rgba(56, 189, 248, 0.18);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Stage / Visual Canvas Box */
+  .stage {
+    background: #090e1a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    min-height: 260px;
+    position: relative;
+    overflow-x: auto;
+  }
+
+  /* Narration Strip */
+  .narration {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 4px solid var(--accent);
+    font-size: 0.87rem;
+    color: #e2e8f0;
+  }
+  .narration strong { color: var(--accent); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Guide / Concept Explanation Column */
+  .guide-section {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+  }
+  .guide-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .guide-section h3 {
+    font-size: 0.86rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .guide-section p, .guide-section li {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+  .guide-section ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .analogy-box {
+    background: rgba(129, 140, 248, 0.1);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    color: #e0e7ff;
+  }
+
+  /* Complexity Table */
+  table.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 6px;
+  }
+  table.mini-table th, table.mini-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  table.mini-table th {
+    background: var(--surface-2);
+    color: var(--accent);
+  }
+
+  /* Array & Search Boxes */
+  .box-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px 6px 10px;
+  }
+  .mem-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.25s ease;
+  }
+  .mem-ptr {
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-height: 16px;
+    color: var(--amber);
+    letter-spacing: 0.03em;
+  }
+  .mem-box {
+    min-width: 58px;
+    height: 54px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 2px solid #475569;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    transition: all 0.25s ease;
+  }
+  .mem-idx {
+    font-size: 0.73rem;
+    color: var(--muted);
+    font-family: monospace;
+  }
+  .mem-box.hl-active { border-color: var(--amber); background: rgba(245, 158, 11, 0.2); transform: translateY(-4px); }
+  .mem-box.hl-found { border-color: var(--green); background: rgba(34, 197, 94, 0.25); transform: scale(1.07); }
+  .mem-box.hl-shift { border-color: var(--pink); background: rgba(236, 72, 153, 0.22); }
+  .mem-box.hl-dim { opacity: 0.28; }
+
+  /* Sorting Bars */
+  .bars-wrap {
+    height: 230px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 6px 4px;
+  }
+  .bar-col {
+    flex: 1;
+    max-width: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .bar {
+    width: 100%;
+    border-radius: 6px 6px 2px 2px;
+    background: #38bdf8;
+    transition: height 0.2s ease, background 0.15s ease;
+    min-height: 14px;
+  }
+  .bar.comparing { background: var(--amber); }
+  .bar.swapping { background: var(--red); }
+  .bar.pivot { background: var(--pink); }
+  .bar.sorted { background: var(--green); }
+  .bar-val {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    font-family: monospace;
+  }
+
+  /* Stack Visual */
+  .stack-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .stack-well {
+    width: 210px;
+    border: 3px solid #475569;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    min-height: 250px;
+    background: rgba(30, 41, 59, 0.4);
+  }
+  .stack-slot {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px dashed #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .stack-slot.filled {
+    background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+    border: 1px solid #60a5fa;
+    color: #fff;
+    font-weight: 700;
+  }
+  .stack-slot.top-slot {
+    border: 2px solid var(--amber);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+  }
+
+  /* Hash Table Grid */
+  .hash-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 640px) {
+    .hash-split { grid-template-columns: 1fr; }
+  }
+  .hash-col h4 {
+    font-size: 0.86rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .hash-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-family: monospace;
+    font-size: 0.82rem;
+  }
+  .hash-slot-idx {
+    width: 34px;
+    height: 30px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .hash-bucket {
+    flex: 1;
+    min-height: 30px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .hash-chip {
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 700;
+  }
+  .hash-chip.collision { background: var(--amber); color: #0b1120; }
+
+  /* SVG Canvas */
+  svg.viz-svg {
+    width: 100%;
+    height: 300px;
+    display: block;
+  }
+
+  /* Priority Lanes */
+  .prio-lane {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    min-height: 44px;
+    flex-wrap: wrap;
+  }
+  .prio-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 6px;
+    min-width: 92px;
+    text-align: center;
+  }
+  .p1 { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+  .p2 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid #f59e0b; }
+  .p3 { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid #22c55e; }
+
+  .stat-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .stat-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .stat-pill b { color: var(--text); }
+
+  /* Foundations Diagram */
+  .big-o-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+  }
+  .big-o-label { width: 72px; font-family: monospace; font-weight: 700; color: var(--accent); }
+  .big-o-track { flex: 1; height: 18px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+  .big-o-fill { height: 100%; border-radius: 6px; transition: width 0.35s ease; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid var(--accent);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">DS</div>
+      <div>
+        <h1>DSA Visual Explorer</h1>
+        <p>Interactive Diagrams, Step-by-Step Animations &amp; Intuitive English Guides</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge">10 Core Modules</span>
+      <span class="badge">Live Animations</span>
+      <span class="badge">Zero Rote Learning</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topic-nav" aria-label="DSA Topics">
+  <div class="nav-track" id="navTrack">
+    <button class="nav-btn active" data-tab="foundations">Foundations</button>
+    <button class="nav-btn" data-tab="arrays">Arrays</button>
+    <button class="nav-btn" data-tab="searching">Searching</button>
+    <button class="nav-btn" data-tab="sorting">Sorting</button>
+    <button class="nav-btn" data-tab="stack">Stack &amp; Expressions</button>
+    <button class="nav-btn" data-tab="queues">Queues (Circular / Priority / Deque)</button>
+    <button class="nav-btn" data-tab="heaps">Heaps</button>
+    <button class="nav-btn" data-tab="hashing">Hashing</button>
+    <button class="nav-btn" data-tab="trees">Binary Search Trees</button>
+    <button class="nav-btn" data-tab="graphs">Graphs (BFS &amp; DFS)</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== 1. FOUNDATIONS ==================== -->
+  <section class="topic-panel active" id="tab-foundations">
+    <div class="card">
+      <div class="card-title">Data Structures Classification, Big-O &amp; Class Invariants</div>
+      <div class="card-sub">Explore how data structures are classified, compare Big-O growth interactively, and test a Class Invariant live.</div>
+
+      <div class="stage" style="min-height: 220px;">
+        <svg class="viz-svg" viewBox="0 0 760 225" style="height:225px;">
+          <!-- Root -->
+          <rect x="275" y="10" width="210" height="36" rx="8" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2"/>
+          <text x="380" y="33" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Data Structures</text>
+
+          <!-- Level 1 Lines -->
+          <line x1="330" y1="46" x2="170" y2="85" stroke="#475569" stroke-width="2"/>
+          <line x1="430" y1="46" x2="555" y2="85" stroke="#475569" stroke-width="2"/>
+
+          <!-- Primitive -->
+          <rect x="75" y="85" width="190" height="36" rx="8" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5"/>
+          <text x="170" y="108" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Primitive (Single Value)</text>
+          <text x="170" y="142" text-anchor="middle" fill="#94a3b8" font-size="11">int, float, char, bool</text>
+
+          <!-- Non-Primitive -->
+          <rect x="445" y="85" width="220" height="36" rx="8" fill="#4f46e5" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="555" y="108" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Non-Primitive (Collections)</text>
+
+          <!-- Level 2 Lines -->
+          <line x1="505" y1="121" x2="395" y2="158" stroke="#475569" stroke-width="2"/>
+          <line x1="605" y1="121" x2="640" y2="158" stroke="#475569" stroke-width="2"/>
+
+          <!-- Linear -->
+          <rect x="280" y="158" width="230" height="52" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="395" y="179" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">Linear (Sequential)</text>
+          <text x="395" y="198" text-anchor="middle" fill="#cbd5e1" font-size="11">Array, Stack, Queue, Deque</text>
+
+          <!-- Non-Linear -->
+          <rect x="530" y="158" width="215" height="52" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="637" y="179" text-anchor="middle" fill="#f472b6" font-size="12" font-weight="700">Non-Linear (Branching)</text>
+          <text x="637" y="198" text-anchor="middle" fill="#cbd5e1" font-size="11">Tree (BST), Heap, Graph</text>
+        </svg>
+      </div>
+
+      <!-- Interactive Big-O Growth -->
+      <div class="controls" style="margin-top:14px;">
+        <label for="bigON" style="font-size:0.84rem;color:#cbd5e1;">Input Size <b>n = <span id="bigONVal">20</span></b>:</label>
+        <input type="range" id="bigON" min="4" max="64" value="20" style="flex:1;min-width:120px;" />
+      </div>
+      <div id="bigOBars" style="margin-bottom:14px;"></div>
+
+      <!-- Interactive Class Invariant Tester -->
+      <div class="controls">
+        <span style="font-size:0.84rem;font-weight:700;color:#38bdf8;">Class Invariant Tester (0 &lt;= marks &lt;= 100):</span>
+        <input type="number" id="invMarksInput" value="85" style="width:90px;" />
+        <button class="btn btn-green" id="invTestBtn">Test Student(marks)</button>
+      </div>
+      <div class="narration" id="invResult"><strong>Invariant Active:</strong> Enter any number (try 85 or 150) to see how a Class Invariant protects an object from entering an invalid state.</div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          Think of a <b>Data Structure</b> as how books are arranged in a library (piled randomly vs sorted on shelves), and an <b>Algorithm</b> as the step-by-step recipe you follow to find or rearrange them.
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>Key Concepts Explained</h3>
+        <ul>
+          <li><b>ADT (Abstract Data Type):</b> Defines <i>what</i> operations exist (e.g., Stack has push/pop), hiding <i>how</i> it is built internally.</li>
+          <li><b>Linear vs Non-Linear:</b> Linear structures store elements one after another; non-linear structures branch into hierarchies or networks.</li>
+          <li><b>Class Invariant:</b> A condition that must <i>always</i> remain true before and after every operation on an object.</li>
+        </ul>
+      </div>
+      <div class="guide-section">
+        <h3>Quick Review</h3>
+        <ul>
+          <li>Choosing the right structure turns slow <code>O(n)</code> work into instant <code>O(1)</code> or <code>O(log n)</code>.</li>
+          <li>Big-O measures how operations grow as input size <b>n</b> scales up.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 2. ARRAYS ==================== -->
+  <section class="topic-panel" id="tab-arrays">
+    <div class="card">
+      <div class="card-title">Arrays — Contiguous Indexed Memory</div>
+      <div class="card-sub">Watch how direct index access is instant O(1), while inserting or deleting in the middle shifts neighboring elements O(n).</div>
+
+      <div class="controls">
+        <input type="text" id="arrVal" placeholder="Value (e.g. 42)" style="width:120px;" />
+        <input type="number" id="arrIdx" placeholder="Index" min="0" style="width:82px;" />
+        <button class="btn btn-green" id="arrAppendBtn">Append (End)</button>
+        <button class="btn" id="arrInsertBtn">Insert at Index</button>
+        <button class="btn btn-amber" id="arrUpdateBtn">Update Index</button>
+        <button class="btn btn-red" id="arrDeleteBtn">Delete Index</button>
+        <button class="btn btn-purple" id="arrTraverseBtn">Traverse</button>
+        <button class="btn btn-slate" id="arrResetBtn">Reset</button>
+      </div>
+
+      <div class="stat-row">
+        <span class="stat-pill">Length: <b id="arrLen">5</b></span>
+        <span class="stat-pill">Valid Indices: <b id="arrRange">0 .. 4</b></span>
+      </div>
+
+      <div class="stage">
+        <div class="box-row" id="arrayStage"></div>
+      </div>
+
+      <div class="narration" id="arrNarration"><strong>Ready:</strong> Click any operation above to watch elements access, insert, shift, or traverse in memory.</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#f59e0b"></i> Active / Accessed</span>
+        <span><i class="dot" style="background:#ec4899"></i> Shifted Neighbors</span>
+        <span><i class="dot" style="background:#22c55e"></i> Inserted / Updated</span>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          An <b>Array</b> is like a row of numbered lockers starting at <code>0</code>. If you know locker #3, you walk straight to it in <b>O(1)</b>. If you squeeze a new locker into slot #1, everyone after it must shift right!
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>Time Complexity</h3>
+        <table class="mini-table">
+          <tr><th>Operation</th><th>Complexity</th><th>Why</th></tr>
+          <tr><td>Access / Update <code>a[i]</code></td><td><b>O(1)</b></td><td>Direct index jump</td></tr>
+          <tr><td>Append at end</td><td><b>O(1)</b></td><td>No shifting needed</td></tr>
+          <tr><td>Insert / Delete middle</td><td><b>O(n)</b></td><td>Elements must shift</td></tr>
+          <tr><td>Traversal / Count</td><td><b>O(n) / O(1)</b></td><td>Visit all / stored length</td></tr>
+        </table>
+      </div>
+      <div class="guide-section">
+        <h3>Quick Review</h3>
+        <ul>
+          <li>Indexing always starts at <b>0</b> (offset from the first element).</li>
+          <li>Great for fast lookups by position; costly for frequent middle insertions.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 3. SEARCHING ==================== -->
+  <section class="topic-panel" id="tab-searching">
+    <div class="card">
+      <div class="card-title">Searching — Linear Search vs Binary Search</div>
+      <div class="card-sub">Compare scanning one-by-one against halving a sorted array with low, mid, and high pointers.</div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-search-mode="linear">Linear Search — O(n)</button>
+        <button class="subtab-btn" data-search-mode="binary">Binary Search — O(log n)</button>
+      </div>
+
+      <div class="controls">
+        <input type="number" id="searchTarget" value="54" placeholder="Target" style="width:105px;" />
+        <button class="btn btn-green" id="searchPlayBtn">Run Animation</button>
+        <button class="btn" id="searchStepBtn">Step</button>
+        <button class="btn btn-slate" id="searchResetBtn">Reset</button>
+        <button class="btn btn-purple" id="searchRandBtn">New Numbers</button>
+      </div>
+
+      <div class="stat-row">
+        <span class="stat-pill">Mode: <b id="searchModeLbl">Linear Search</b></span>
+        <span class="stat-pill">Comparisons: <b id="searchStepsLbl">0</b></span>
+        <span class="stat-pill">Status: <b id="searchStatusLbl">Ready</b></span>
+      </div>
+
+      <div class="stage">
+        <div class="box-row" id="searchStage"></div>
+      </div>
+
+      <div class="narration" id="searchNarration"><strong>Ready:</strong> Enter a target value (like 54 or 99) and press <b>Run Animation</b> or <b>Step</b>.</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#f59e0b"></i> Checking / Mid</span>
+        <span><i class="dot" style="background:#22c55e"></i> Target Found</span>
+        <span><i class="dot" style="background:#475569"></i> Discarded Half (Binary)</span>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          <b>Linear Search</b> is checking an unsorted pile of folders one by one. <b>Binary Search</b> is opening a sorted dictionary right in the middle — each check eliminates <i>half</i> of the remaining pages!
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>Comparison Table</h3>
+        <table class="mini-table">
+          <tr><th>Aspect</th><th>Linear</th><th>Binary</th></tr>
+          <tr><td>Precondition</td><td>Any array</td><td><b>Must be sorted</b></td></tr>
+          <tr><td>Best Case</td><td>O(1)</td><td>O(1)</td></tr>
+          <tr><td>Worst Case</td><td>O(n)</td><td><b>O(log n)</b></td></tr>
+          <tr><td>1,000 items</td><td>~1,000 checks</td><td>~10 checks</td></tr>
+        </table>
+      </div>
+      <div class="guide-section">
+        <h3>Key Rules</h3>
+        <ul>
+          <li>In Binary Search, if <code>arr[mid] &lt; target</code>, move <code>low = mid + 1</code>.</li>
+          <li>If <code>arr[mid] &gt; target</code>, move <code>high = mid - 1</code>.</li>
+          <li>When <code>low &gt; high</code>, the target does not exist.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 4. SORTING ==================== -->
+  <section class="topic-panel" id="tab-sorting">
+    <div class="card">
+      <div class="card-title">Sorting Algorithms — Live Visual Race</div>
+      <div class="card-sub">Watch how O(n&sup2;) sorts and Divide &amp; Conquer O(n log n) sorts rearrange bars step by step.</div>
+
+      <div class="controls">
+        <select id="sortAlgo">
+          <option value="bubble">Bubble Sort — O(n&sup2;)</option>
+          <option value="selection">Selection Sort — O(n&sup2;)</option>
+          <option value="insertion">Insertion Sort — O(n&sup2;)</option>
+          <option value="merge">Merge Sort — O(n log n)</option>
+          <option value="quick">Quick Sort — O(n log n) avg</option>
+        </select>
+        <button class="btn btn-green" id="sortPlayBtn">Play</button>
+        <button class="btn" id="sortStepBtn">Step</button>
+        <button class="btn btn-amber" id="sortPauseBtn">Pause</button>
+        <button class="btn btn-slate" id="sortRandBtn">Randomize</button>
+        <label style="font-size:0.8rem;color:#94a3b8;display:flex;align-items:center;gap:6px;">
+          Speed <input type="range" id="sortSpeed" min="80" max="800" value="320" style="width:90px;" />
+        </label>
+      </div>
+
+      <div class="stat-row">
+        <span class="stat-pill">Comparisons: <b id="sortCmp">0</b></span>
+        <span class="stat-pill">Swaps / Writes: <b id="sortSwp">0</b></span>
+        <span class="stat-pill">Step: <b id="sortStepCount">0 / 0</b></span>
+      </div>
+
+      <div class="stage">
+        <div class="bars-wrap" id="sortStage"></div>
+      </div>
+
+      <div class="narration" id="sortNarration"><strong>Ready:</strong> Choose an algorithm and click <b>Play</b> or <b>Step</b> to trace every comparison and swap.</div>
+      <div class="legend">
+        <span><i class="dot" style="background:#38bdf8"></i> Unsorted</span>
+        <span><i class="dot" style="background:#f59e0b"></i> Comparing</span>
+        <span><i class="dot" style="background:#ef4444"></i> Swapping / Writing</span>
+        <span><i class="dot" style="background:#ec4899"></i> Pivot / Key</span>
+        <span><i class="dot" style="background:#22c55e"></i> Sorted</span>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Selected Algorithm Intuition</h3>
+        <div class="analogy-box" id="sortAnalogy">
+          <b>Bubble Sort:</b> Repeatedly compares adjacent pairs and swaps them if out of order — the largest remaining value "bubbles" to the end each pass.
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>Sorting Complexity Matrix</h3>
+        <table class="mini-table">
+          <tr><th>Algorithm</th><th>Avg</th><th>Worst</th><th>Space</th><th>Stable</th></tr>
+          <tr><td>Bubble</td><td>O(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>Yes</td></tr>
+          <tr><td>Selection</td><td>O(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>No</td></tr>
+          <tr><td>Insertion</td><td>O(n&sup2;)</td><td>O(n&sup2;)</td><td>O(1)</td><td>Yes</td></tr>
+          <tr><td><b>Merge</b></td><td><b>O(n log n)</b></td><td><b>O(n log n)</b></td><td>O(n)</td><td>Yes</td></tr>
+          <tr><td><b>Quick</b></td><td><b>O(n log n)</b></td><td>O(n&sup2;)</td><td>O(log n)</td><td>No</td></tr>
+        </table>
+      </div>
+      <div class="guide-section">
+        <h3>When to Use Which?</h3>
+        <ul>
+          <li><b>Insertion Sort:</b> Very fast O(n) on small or nearly-sorted data.</li>
+          <li><b>Merge Sort:</b> Guaranteed O(n log n) and stable, needs extra memory.</li>
+          <li><b>Quick Sort:</b> Very fast in-place average O(n log n), sensitive to bad pivots.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 5. STACK & EXPRESSIONS ==================== -->
+  <section class="topic-panel" id="tab-stack">
+    <div class="card">
+      <div class="card-title">Stack (LIFO) &amp; Infix-to-Postfix Converter</div>
+      <div class="card-sub">Visualize Last-In, First-Out operations and see how a Stack converts arithmetic formulas to Postfix.</div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-stack-mode="basic">Array Stack (LIFO)</button>
+        <button class="subtab-btn" data-stack-mode="postfix">Infix &rarr; Postfix Tracer</button>
+      </div>
+
+      <!-- Basic Stack View -->
+      <div id="stackBasicView">
+        <div class="controls">
+          <input type="text" id="stackInput" placeholder="Item (e.g. A)" style="width:120px;" />
+          <button class="btn btn-green" id="stackPushBtn">Push</button>
+          <button class="btn btn-red" id="stackPopBtn">Pop</button>
+          <button class="btn btn-amber" id="stackPeekBtn">Peek</button>
+          <button class="btn btn-slate" id="stackClearBtn">Reset</button>
+        </div>
+        <div class="stat-row">
+          <span class="stat-pill">TOP Index: <b id="stackTopLbl">2</b></span>
+          <span class="stat-pill">Capacity: <b>6</b></span>
+          <span class="stat-pill">State: <b id="stackStateLbl">Normal</b></span>
+        </div>
+        <div class="stage">
+          <div class="stack-area">
+            <div class="stack-well" id="stackWell"></div>
+            <div style="max-width:260px;font-size:0.84rem;color:#cbd5e1;">
+              <p style="margin-bottom:8px;"><b style="color:#f59e0b;">LIFO Rule:</b> Every <code>push</code> and <code>pop</code> happens only at the <b>TOP</b>.</p>
+              <p style="margin-bottom:8px;"><b>Overflow:</b> Pushing when <code>top == capacity - 1</code>.</p>
+              <p><b>Underflow:</b> Popping when <code>top == -1</code>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="narration" id="stackNarration"><strong>Ready:</strong> Push up to 6 items to test Overflow, or Pop everything to see Underflow.</div>
+      </div>
+
+      <!-- Infix to Postfix View -->
+      <div id="stackPostfixView" style="display:none;">
+        <div class="controls">
+          <input type="text" id="infixInput" value="(A+B)*C-D" style="width:180px;font-family:monospace;" />
+          <button class="btn btn-green" id="postfixRunBtn">Animate</button>
+          <button class="btn" id="postfixStepBtn">Step</button>
+          <button class="btn btn-slate" id="postfixResetBtn">Reset</button>
+        </div>
+        <div class="stat-row">
+          <span class="stat-pill">Current Symbol: <b id="pfSym">-</b></span>
+          <span class="stat-pill">Operator Stack: <b id="pfStackStr">empty</b></span>
+          <span class="stat-pill">Postfix Output: <b id="pfOutStr" style="color:#22c55e;">-</b></span>
+        </div>
+        <div class="stage" style="min-height:220px;">
+          <table class="mini-table">
+            <thead><tr><th>Symbol</th><th>Action</th><th>Operator Stack</th><th>Output So Far</th></tr></thead>
+            <tbody id="pfTraceBody"></tbody>
+          </table>
+        </div>
+        <div class="narration" id="pfNarration"><strong>Ready:</strong> Enter an expression like <code>(A+B)*C-D</code> and press <b>Animate</b> or <b>Step</b>.</div>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          A <b>Stack</b> is like a pile of cafeteria plates — you place a clean plate on top and always take from the top. That is why <b>Undo (Ctrl+Z)</b>, browser Back buttons, and expression parsers all use stacks.
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>Infix &rarr; Postfix Rules</h3>
+        <ul>
+          <li><b>Operand (A–Z, 0–9):</b> Send directly to output.</li>
+          <li><b>Opening <code>(</code>:</b> Push onto operator stack.</li>
+          <li><b>Closing <code>)</code>:</b> Pop to output until <code>(</code>, discard both brackets.</li>
+          <li><b>Operator:</b> Pop stronger or equal precedence operators first (<code>* /</code> &gt; <code>+ -</code>), then push new operator.</li>
+        </ul>
+      </div>
+      <div class="guide-section">
+        <h3>Complexity</h3>
+        <table class="mini-table">
+          <tr><th>Operation</th><th>Time</th></tr>
+          <tr><td>push / pop / peek / isEmpty</td><td><b>O(1)</b></td></tr>
+          <tr><td>Infix &rarr; Postfix</td><td><b>O(n)</b></td></tr>
+        </table>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 6. QUEUES ==================== -->
+  <section class="topic-panel" id="tab-queues">
+    <div class="card">
+      <div class="card-title">Queues — Circular Queue, Priority Queue &amp; Deque</div>
+      <div class="card-sub">See modulo wrap-around in a Circular Queue, urgency ordering in a Priority Queue, and dual-end operations in a Deque.</div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-q-mode="circular">Circular Queue</button>
+        <button class="subtab-btn" data-q-mode="priority">Priority Queue</button>
+        <button class="subtab-btn" data-q-mode="deque">Double-Ended Queue (Deque)</button>
+      </div>
+
+      <!-- Circular Queue -->
+      <div id="qCircularView">
+        <div class="controls">
+          <input type="text" id="cqVal" placeholder="Name (e.g. Zain)" style="width:140px;" />
+          <button class="btn btn-green" id="cqEnqBtn">Enqueue (Rear)</button>
+          <button class="btn btn-red" id="cqDeqBtn">Dequeue (Front)</button>
+          <button class="btn btn-slate" id="cqResetBtn">Reset</button>
+        </div>
+        <div class="stat-row">
+          <span class="stat-pill">front: <b id="cqFrontLbl">0</b></span>
+          <span class="stat-pill">rear: <b id="cqRearLbl">-1</b></span>
+          <span class="stat-pill">count: <b id="cqCountLbl">0 / 6</b></span>
+          <span class="stat-pill">Formula: <b>(index + 1) % 6</b></span>
+        </div>
+        <div class="stage">
+          <svg class="viz-svg" id="cqSvg" viewBox="0 0 640 280" style="height:280px;"></svg>
+        </div>
+        <div class="narration" id="cqNarration"><strong>Try wrap-around:</strong> Enqueue 6 items, Dequeue 2, then Enqueue again — watch <b>REAR</b> wrap back to slot 0!</div>
+      </div>
+
+      <!-- Priority Queue -->
+      <div id="qPriorityView" style="display:none;">
+        <div class="controls">
+          <input type="text" id="pqVal" placeholder="Task / Name" style="width:140px;" />
+          <select id="pqPrio">
+            <option value="1">Priority 1 (Urgent)</option>
+            <option value="2" selected>Priority 2 (Normal)</option>
+            <option value="3">Priority 3 (Low)</option>
+          </select>
+          <button class="btn btn-green" id="pqEnqBtn">Enqueue</button>
+          <button class="btn btn-amber" id="pqDeqBtn">Dequeue Highest</button>
+          <button class="btn btn-slate" id="pqResetBtn">Reset</button>
+        </div>
+        <div class="stage" id="pqStage" style="min-height:220px;"></div>
+        <div class="narration" id="pqNarration"><strong>Rule:</strong> Smaller number = higher priority. Equal priorities are served in arrival order (FIFO tie-breaking).</div>
+      </div>
+
+      <!-- Deque -->
+      <div id="qDequeView" style="display:none;">
+        <div class="controls">
+          <input type="text" id="dqVal" placeholder="Value" style="width:110px;" />
+          <button class="btn btn-green" id="dqAddFront">Add Front</button>
+          <button class="btn" id="dqAddRear">Add Rear</button>
+          <button class="btn btn-red" id="dqRemFront">Remove Front</button>
+          <button class="btn btn-amber" id="dqRemRear">Remove Rear</button>
+          <button class="btn btn-slate" id="dqReset">Reset</button>
+        </div>
+        <div class="stage">
+          <div class="box-row" id="dqStage"></div>
+        </div>
+        <div class="narration" id="dqNarration"><strong>Flexible Structure:</strong> A Deque can act like a Queue, a Stack, or both at the same time!</div>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          A <b>Queue</b> is a ticket line (FIFO). A <b>Circular Queue</b> connects the end of the array back to index 0 so freed slots are never wasted. A <b>Priority Queue</b> is like a hospital ER — urgent cases go first!
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>Queue Family Comparison</h3>
+        <table class="mini-table">
+          <tr><th>Type</th><th>Insert</th><th>Remove</th></tr>
+          <tr><td>Circular Queue</td><td>Rear only O(1)</td><td>Front only O(1)</td></tr>
+          <tr><td>Priority Queue</td><td>With priority</td><td>Highest priority</td></tr>
+          <tr><td>Deque</td><td>Front or Rear</td><td>Front or Rear</td></tr>
+        </table>
+      </div>
+      <div class="guide-section">
+        <h3>Quick Review</h3>
+        <ul>
+          <li><code>(rear + 1) % capacity</code> wraps slot 5 cleanly back to slot 0.</li>
+          <li>Keeping a <code>count</code> variable makes empty/full checks unambiguous.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 7. HEAPS ==================== -->
+  <section class="topic-panel" id="tab-heaps">
+    <div class="card">
+      <div class="card-title">Binary Heaps — Max Heap &amp; Min Heap</div>
+      <div class="card-sub">Inspect the complete binary tree AND its synced array representation simultaneously.</div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-heap-mode="max">Max Heap (Largest at Root)</button>
+        <button class="subtab-btn" data-heap-mode="min">Min Heap (Smallest at Root)</button>
+      </div>
+
+      <div class="controls">
+        <input type="number" id="heapVal" placeholder="Number" style="width:105px;" />
+        <button class="btn btn-green" id="heapInsertBtn">Insert (Heapify Up)</button>
+        <button class="btn btn-red" id="heapExtractBtn">Extract Root (Heapify Down)</button>
+        <button class="btn btn-slate" id="heapResetBtn">Reset Sample</button>
+      </div>
+
+      <div class="stage">
+        <svg class="viz-svg" id="heapSvg" viewBox="0 0 680 230" style="height:230px;"></svg>
+        <div style="margin-top:8px;font-size:0.78rem;color:#94a3b8;text-align:center;">
+          Synced Array View &mdash; Parent: <code>(i - 1) // 2</code> | Left Child: <code>2i + 1</code> | Right Child: <code>2i + 2</code>
+        </div>
+        <div class="box-row" id="heapArrayRow" style="padding-top:8px;"></div>
+      </div>
+
+      <div class="narration" id="heapNarration"><strong>Ready:</strong> Insert a value or extract the root to see how the heap property is restored in O(log n).</div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          A <b>Max Heap</b> is like a company hierarchy where every manager is guaranteed to be &ge; their direct reports, so the single highest value is <i>always</i> sitting at the root in <b>O(1)</b>!
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>Root Deletion Steps</h3>
+        <ul>
+          <li>Remove the root (max or min value).</li>
+          <li>Move the <b>last element</b> of the array to the root to keep the tree complete.</li>
+          <li><b>Heapify down:</b> Swap with the larger child (Max Heap) or smaller child (Min Heap) until restored.</li>
+        </ul>
+      </div>
+      <div class="guide-section">
+        <h3>Complexity</h3>
+        <table class="mini-table">
+          <tr><th>Operation</th><th>Time</th></tr>
+          <tr><td>Peek Root</td><td><b>O(1)</b></td></tr>
+          <tr><td>Insert / Extract Root</td><td><b>O(log n)</b></td></tr>
+          <tr><td>Heap Sort</td><td><b>O(n log n)</b>, O(1) space</td></tr>
+        </table>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 8. HASHING ==================== -->
+  <section class="topic-panel" id="tab-hashing">
+    <div class="card">
+      <div class="card-title">Hashing — Separate Chaining vs Linear Probing</div>
+      <div class="card-sub">Insert keys and watch both collision resolution strategies react side by side using the Division Method.</div>
+
+      <div class="controls">
+        <input type="number" id="hashKey" placeholder="Key (e.g. 29)" style="width:120px;" />
+        <select id="hashSize">
+          <option value="7" selected>Table Size = 7</option>
+          <option value="5">Table Size = 5</option>
+          <option value="11">Table Size = 11</option>
+        </select>
+        <button class="btn btn-green" id="hashInsertBtn">Insert Key</button>
+        <button class="btn" id="hashSearchBtn">Search Key</button>
+        <button class="btn btn-slate" id="hashResetBtn">Load Sample</button>
+        <button class="btn btn-red" id="hashClearBtn">Clear</button>
+      </div>
+
+      <div class="stage">
+        <div class="hash-split">
+          <div class="hash-col">
+            <h4>Open Hashing (Separate Chaining)</h4>
+            <div id="chainTableStage"></div>
+          </div>
+          <div class="hash-col">
+            <h4>Closed Hashing (Linear Probing)</h4>
+            <div id="probeTableStage"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="narration" id="hashNarration"><strong>Hash Formula:</strong> <code>slot = key % TABLE_SIZE</code>. Try inserting <b>15</b> and <b>22</b> into size 7 to trigger a collision at Slot 1!</div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          Instead of searching every drawer in an office, a <b>Hash Function</b> calculates the exact drawer number directly from the key (e.g., <code>15 % 7 = 1</code> &rarr; walk straight to Drawer 1).
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>Collision Strategies</h3>
+        <ul>
+          <li><b>Separate Chaining (Open):</b> Each slot holds a list (chain). Colliding keys simply append to that slot's chain.</li>
+          <li><b>Linear Probing (Closed):</b> Every key stays inside the table. If slot is full, check <code>(index + 1) % size</code> until an empty slot is found.</li>
+        </ul>
+      </div>
+      <div class="guide-section">
+        <h3>Trade-offs</h3>
+        <table class="mini-table">
+          <tr><th>Method</th><th>Pros</th><th>Drawback</th></tr>
+          <tr><td>Chaining</td><td>Never fills up</td><td>Extra list memory</td></tr>
+          <tr><td>Probing</td><td>No extra lists</td><td>Clustering &amp; can fill</td></tr>
+        </table>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 9. BINARY SEARCH TREES ==================== -->
+  <section class="topic-panel" id="tab-trees">
+    <div class="card">
+      <div class="card-title">Binary Search Tree (BST) — Structure, Search &amp; Traversals</div>
+      <div class="card-sub">Insert nodes, watch recursive search eliminate subtrees, and animate Inorder, Preorder, and Postorder traversals.</div>
+
+      <div class="controls">
+        <input type="number" id="bstVal" placeholder="Value" style="width:95px;" />
+        <button class="btn btn-green" id="bstInsertBtn">Insert</button>
+        <button class="btn" id="bstSearchBtn">Search</button>
+        <button class="btn btn-purple" id="bstInorderBtn">Inorder</button>
+        <button class="btn btn-teal" id="bstPreorderBtn">Preorder</button>
+        <button class="btn btn-amber" id="bstPostorderBtn">Postorder</button>
+        <button class="btn btn-slate" id="bstResetBtn">Reset</button>
+      </div>
+
+      <div class="stat-row">
+        <span class="stat-pill">Nodes: <b id="bstCount">7</b></span>
+        <span class="stat-pill">Height: <b id="bstHeight">2</b></span>
+        <span class="stat-pill">Traversal Output: <b id="bstOut" style="color:#22c55e;">-</b></span>
+      </div>
+
+      <div class="stage">
+        <svg class="viz-svg" id="bstSvg" viewBox="0 0 700 290" style="height:290px;"></svg>
+      </div>
+
+      <div class="narration" id="bstNarration"><strong>BST Rule:</strong> For every node, all values in its <b>Left Subtree</b> are smaller and all values in its <b>Right Subtree</b> are larger.</div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          A <b>Tree</b> models hierarchies like computer folders. A <b>BST</b> adds an ordering rule so searching works like a guessing game: smaller goes left, larger goes right!
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>The Three Traversals</h3>
+        <ul>
+          <li><b>Inorder (Left &rarr; Node &rarr; Right):</b> Always visits values in <b>sorted ascending order</b>!</li>
+          <li><b>Preorder (Node &rarr; Left &rarr; Right):</b> Visits root first — useful for copying a tree.</li>
+          <li><b>Postorder (Left &rarr; Right &rarr; Node):</b> Visits children before parent — useful for deleting a tree.</li>
+        </ul>
+      </div>
+      <div class="guide-section">
+        <h3>Tree Terminology</h3>
+        <ul>
+          <li><b>Root:</b> Top node (no parent). <b>Leaf:</b> Node with no children.</li>
+          <li><b>Height:</b> Longest edge path from root to a leaf.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== 10. GRAPHS (BFS & DFS) ==================== -->
+  <section class="topic-panel" id="tab-graphs">
+    <div class="card">
+      <div class="card-title">Graphs — Adjacency List, BFS &amp; DFS Traversals</div>
+      <div class="card-sub">Explore an undirected campus network graph. Watch BFS expand level-by-level with a Queue vs DFS diving deep with a Stack.</div>
+
+      <div class="controls">
+        <label style="font-size:0.82rem;color:#cbd5e1;">Start:</label>
+        <select id="graphStart"></select>
+        <button class="btn btn-green" id="graphBfsBtn">Animate BFS (Queue)</button>
+        <button class="btn btn-purple" id="graphDfsBtn">Animate DFS (Stack)</button>
+        <button class="btn btn-slate" id="graphResetBtn">Reset Colors</button>
+      </div>
+
+      <div class="stat-row">
+        <span class="stat-pill">Active Structure (<span id="graphStructType">Queue</span>): <b id="graphStructVal">-</b></span>
+        <span class="stat-pill">Visit Order: <b id="graphOrderVal" style="color:#22c55e;">-</b></span>
+      </div>
+
+      <div class="stage">
+        <svg class="viz-svg" id="graphSvg" viewBox="0 0 680 285" style="height:285px;"></svg>
+      </div>
+
+      <div class="narration" id="graphNarration"><strong>Ready:</strong> Choose a starting building and click <b>Animate BFS</b> or <b>Animate DFS</b> to compare how they explore the graph.</div>
+
+      <div style="margin-top:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:6px;text-transform:uppercase;">Live Adjacency List Representation — O(V + E) Space</div>
+        <div id="adjListView" style="font-family:monospace;font-size:0.8rem;color:#cbd5e1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px;"></div>
+      </div>
+    </div>
+
+    <aside class="card">
+      <div class="guide-section">
+        <h3>Mental Model &amp; Analogy</h3>
+        <div class="analogy-box">
+          A <b>Graph</b> models networks (campus buildings &amp; walkways, roads, social links). Vertices are locations and edges are connections between them.
+        </div>
+      </div>
+      <div class="guide-section">
+        <h3>BFS vs DFS</h3>
+        <table class="mini-table">
+          <tr><th>Feature</th><th>BFS</th><th>DFS</th></tr>
+          <tr><td>Data Structure</td><td><b>Queue (FIFO)</b></td><td><b>Stack / Recursion</b></td></tr>
+          <tr><td>Pattern</td><td>Level-by-level</td><td>Deepest path first</td></tr>
+          <tr><td>Best For</td><td>Shortest path (fewest hops)</td><td>All routes, cycles</td></tr>
+          <tr><td>Complexity</td><td><b>O(V + E)</b></td><td><b>O(V + E)</b></td></tr>
+        </table>
+      </div>
+      <div class="guide-section">
+        <h3>Quick Review</h3>
+        <ul>
+          <li>A <code>visited[]</code> array prevents infinite loops when cycles exist.</li>
+          <li>Adjacency Lists save memory on sparse graphs compared to matrices.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================================
+// GLOBAL HELPERS & TAB NAVIGATION
+// =========================================================================
+let activeTimer = null;
+function stopTimer() {
+  if (activeTimer) {
+    clearInterval(activeTimer);
+    activeTimer = null;
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+document.querySelectorAll("#navTrack .nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopTimer();
+    document.querySelectorAll("#navTrack .nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".topic-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// =========================================================================
+// 1. FOUNDATIONS (Big-O & Class Invariants)
+// =========================================================================
+function renderBigO() {
+  const n = Number(document.getElementById("bigON").value);
+  document.getElementById("bigONVal").textContent = n;
+  const maxOps = n * n;
+  const rows = [
+    { label: "O(1)", ops: 1, color: "#22c55e" },
+    { label: "O(log n)", ops: Math.max(1, Math.round(Math.log2(n))), color: "#14b8a6" },
+    { label: "O(n)", ops: n, color: "#38bdf8" },
+    { label: "O(n log n)", ops: Math.round(n * Math.log2(n)), color: "#f59e0b" },
+    { label: "O(n^2)", ops: n * n, color: "#ef4444" }
+  ];
+  const wrap = document.getElementById("bigOBars");
+  wrap.innerHTML = rows.map(r => {
+    const pct = Math.max(2, Math.min(100, (r.ops / maxOps) * 100));
+    return `<div class="big-o-bar-row">
+      <span class="big-o-label">${r.label}</span>
+      <div class="big-o-track"><div class="big-o-fill" style="width:${pct}%;background:${r.color};"></div></div>
+      <span style="width:76px;text-align:right;font-family:monospace;color:#cbd5e1;">${r.ops} ops</span>
+    </div>`;
+  }).join("");
+}
+document.getElementById("bigON").addEventListener("input", renderBigO);
+renderBigO();
+
+document.getElementById("invTestBtn").addEventListener("click", () => {
+  const val = Number(document.getElementById("invMarksInput").value);
+  const box = document.getElementById("invResult");
+  if (Number.isNaN(val)) {
+    box.innerHTML = `<strong style="color:#ef4444;">Invalid Input:</strong> Please enter a numeric mark.`;
+    return;
+  }
+  if (val >= 0 && val <= 100) {
+    box.style.borderLeftColor = "#22c55e";
+    box.innerHTML = `<strong style="color:#22c55e;">Invariant Satisfied!</strong> <code>Student(marks=${val})</code> accepted because <code>0 &lt;= ${val} &lt;= 100</code>. Object state stays valid.`;
+  } else {
+    box.style.borderLeftColor = "#ef4444";
+    box.innerHTML = `<strong style="color:#ef4444;">Invariant Violated!</strong> <code>Student(marks=${val})</code> rejected! The class blocks invalid values outside <code>0..100</code>.`;
+  }
+});
+
+// =========================================================================
+// 2. ARRAYS
+// =========================================================================
+let arrData = [12, 25, 34, 48, 64];
+
+function renderArray(highlights = {}) {
+  const stage = document.getElementById("arrayStage");
+  document.getElementById("arrLen").textContent = arrData.length;
+  document.getElementById("arrRange").textContent = arrData.length ? `0 .. ${arrData.length - 1}` : "empty";
+  stage.innerHTML = arrData.map((val, idx) => {
+    const cls = highlights[idx] || "";
+    const ptr = cls === "hl-active" ? "CHECK" : cls === "hl-found" ? "NEW" : cls === "hl-shift" ? "SHIFT" : "";
+    return `<div class="mem-cell">
+      <div class="mem-ptr">${ptr}</div>
+      <div class="mem-box ${cls}">${val}</div>
+      <div class="mem-idx">[${idx}]</div>
+    </div>`;
+  }).join("");
+}
+
+document.getElementById("arrAppendBtn").addEventListener("click", () => {
+  const raw = document.getElementById("arrVal").value.trim();
+  const val = raw === "" ? Math.floor(Math.random() * 90 + 10) : raw;
+  arrData.push(val);
+  const hl = {};
+  hl[arrData.length - 1] = "hl-found";
+  renderArray(hl);
+  document.getElementById("arrNarration").innerHTML = `<strong>Append O(1):</strong> Added <b>${val}</b> at end index <code>[${arrData.length - 1}]</code> with zero shifting.`;
+});
+
+document.getElementById("arrInsertBtn").addEventListener("click", () => {
+  const raw = document.getElementById("arrVal").value.trim();
+  const val = raw === "" ? Math.floor(Math.random() * 90 + 10) : raw;
+  let idx = parseInt(document.getElementById("arrIdx").value, 10);
+  if (Number.isNaN(idx)) idx = Math.floor(arrData.length / 2);
+  idx = Math.max(0, Math.min(arrData.length, idx));
+  arrData.splice(idx, 0, val);
+  const hl = {};
+  hl[idx] = "hl-found";
+  for (let i = idx + 1; i < arrData.length; i++) hl[i] = "hl-shift";
+  renderArray(hl);
+  document.getElementById("arrNarration").innerHTML = `<strong>Insert at [${idx}] — O(n):</strong> Inserted <b>${val}</b>; ${arrData.length - 1 - idx} element(s) to the right shifted by +1 slot.`;
+});
+
+document.getElementById("arrUpdateBtn").addEventListener("click", () => {
+  if (!arrData.length) return;
+  let idx = parseInt(document.getElementById("arrIdx").value, 10);
+  if (Number.isNaN(idx) || idx < 0 || idx >= arrData.length) idx = 0;
+  const raw = document.getElementById("arrVal").value.trim();
+  const val = raw === "" ? 99 : raw;
+  const old = arrData[idx];
+  arrData[idx] = val;
+  renderArray({ [idx]: "hl-found" });
+  document.getElementById("arrNarration").innerHTML = `<strong>Update O(1):</strong> Replaced index <code>[${idx}]</code> from <b>${old}</b> to <b>${val}</b> directly.`;
+});
+
+document.getElementById("arrDeleteBtn").addEventListener("click", () => {
+  if (!arrData.length) { showToast("Array is empty"); return; }
+  let idx = parseInt(document.getElementById("arrIdx").value, 10);
+  if (Number.isNaN(idx) || idx < 0 || idx >= arrData.length) idx = 0;
+  const removed = arrData.splice(idx, 1)[0];
+  const hl = {};
+  for (let i = idx; i < arrData.length; i++) hl[i] = "hl-shift";
+  renderArray(hl);
+  document.getElementById("arrNarration").innerHTML = `<strong>Delete at [${idx}] — O(n):</strong> Removed <b>${removed}</b>; remaining elements shifted left to close the gap.`;
+});
+
+document.getElementById("arrTraverseBtn").addEventListener("click", () => {
+  stopTimer();
+  let i = 0;
+  activeTimer = setInterval(() => {
+    if (i >= arrData.length) {
+      stopTimer();
+      renderArray();
+      document.getElementById("arrNarration").innerHTML = `<strong>Traversal Complete — O(n):</strong> Visited all ${arrData.length} indices from 0 to ${arrData.length - 1}.`;
+      return;
+    }
+    renderArray({ [i]: "hl-active" });
+    document.getElementById("arrNarration").innerHTML = `<strong>Traversing:</strong> Visiting index <code>[${i}]</code> &rarr; value <b>${arrData[i]}</b>.`;
+    i++;
+  }, 450);
+});
+
+document.getElementById("arrResetBtn").addEventListener("click", () => {
+  stopTimer();
+  arrData = [12, 25, 34, 48, 64];
+  renderArray();
+  document.getElementById("arrNarration").innerHTML = `<strong>Reset:</strong> Array restored to <code>[12, 25, 34, 48, 64]</code>.`;
+});
+renderArray();
+
+// =========================================================================
+// 3. SEARCHING (Linear & Binary)
+// =========================================================================
+let searchMode = "linear";
+let searchArr = [10, 22, 31, 45, 54, 67, 78, 89, 95];
+let searchFrames = [];
+let searchFrameIdx = 0;
+
+function buildSearchFrames() {
+  const target = Number(document.getElementById("searchTarget").value);
+  searchFrames = [];
+  searchFrameIdx = 0;
+  if (searchMode === "linear") {
+    let steps = 0;
+    for (let i = 0; i < searchArr.length; i++) {
+      steps++;
+      if (searchArr[i] === target) {
+        searchFrames.push({ hl: { [i]: "hl-found" }, ptrs: { [i]: "MATCH" }, steps, status: "Found!", msg: `Match! <b>${target}</b> found at index <code>[${i}]</code> in ${steps} comparison(s).` });
+        return;
+      }
+      searchFrames.push({ hl: { [i]: "hl-active" }, ptrs: { [i]: "i=" + i }, steps, status: "Scanning...", msg: `Comparing <code>arr[${i}] = ${searchArr[i]}</code> with target <b>${target}</b> &rarr; not equal.` });
+    }
+    searchFrames.push({ hl: {}, ptrs: {}, steps, status: "Not Found", msg: `Reached end of array. <b>${target}</b> is not present (${steps} checks).` });
+  } else {
+    let low = 0, high = searchArr.length - 1, steps = 0;
+    while (low <= high) {
+      steps++;
+      const mid = Math.floor((low + high) / 2);
+      const hl = {};
+      for (let k = 0; k < searchArr.length; k++) {
+        if (k < low || k > high) hl[k] = "hl-dim";
+      }
+      const ptrs = {};
+      ptrs[low] = (ptrs[low] ? ptrs[low] + "/" : "") + "L";
+      ptrs[mid] = (ptrs[mid] ? ptrs[mid] + "/" : "") + "M";
+      ptrs[high] = (ptrs[high] ? ptrs[high] + "/" : "") + "H";
+      if (searchArr[mid] === target) {
+        hl[mid] = "hl-found";
+        searchFrames.push({ hl, ptrs, steps, status: "Found!", msg: `<code>mid=${mid}</code> &rarr; <b>${searchArr[mid]} == ${target}</b>! Found in only ${steps} step(s)!` });
+        return;
+      } else if (searchArr[mid] < target) {
+        hl[mid] = "hl-active";
+        searchFrames.push({ hl, ptrs, steps, status: "Go Right", msg: `<code>low=${low}, high=${high}, mid=${mid}</code>: ${searchArr[mid]} &lt; ${target} &rarr; discard left half (<code>low = ${mid + 1}</code>).` });
+        low = mid + 1;
+      } else {
+        hl[mid] = "hl-active";
+        searchFrames.push({ hl, ptrs, steps, status: "Go Left", msg: `<code>low=${low}, high=${high}, mid=${mid}</code>: ${searchArr[mid]} &gt; ${target} &rarr; discard right half (<code>high = ${mid - 1}</code>).` });
+        high = mid - 1;
+      }
+    }
+    const hl = {};
+    for (let k = 0; k < searchArr.length; k++) hl[k] = "hl-dim";
+    searchFrames.push({ hl, ptrs: {}, steps, status: "Not Found", msg: `<code>low &gt; high</code>: search range is empty. <b>${target}</b> not found after ${steps} step(s).` });
+  }
+}
+
+function renderSearch(frame = null) {
+  const stage = document.getElementById("searchStage");
+  const hl = frame ? frame.hl : {};
+  const ptrs = frame ? frame.ptrs : {};
+  stage.innerHTML = searchArr.map((v, i) => `
+    <div class="mem-cell">
+      <div class="mem-ptr">${ptrs[i] || ""}</div>
+      <div class="mem-box ${hl[i] || ""}">${v}</div>
+      <div class="mem-idx">[${i}]</div>
+    </div>
+  `).join("");
+  document.getElementById("searchModeLbl").textContent = searchMode === "linear" ? "Linear Search" : "Binary Search (Sorted)";
+  document.getElementById("searchStepsLbl").textContent = frame ? frame.steps : 0;
+  document.getElementById("searchStatusLbl").textContent = frame ? frame.status : "Ready";
+  if (frame) document.getElementById("searchNarration").innerHTML = `<strong>Step ${frame.steps}:</strong> ${frame.msg}`;
+}
+
+document.querySelectorAll("[data-search-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopTimer();
+    document.querySelectorAll("[data-search-mode]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    searchMode = btn.dataset.searchMode;
+    if (searchMode === "binary") searchArr.sort((a, b) => a - b);
+    searchFrames = [];
+    searchFrameIdx = 0;
+    renderSearch();
+    document.getElementById("searchNarration").innerHTML = searchMode === "binary"
+      ? `<strong>Binary Search Ready:</strong> Array is sorted ascending. Press <b>Run Animation</b> or <b>Step</b>.`
+      : `<strong>Linear Search Ready:</strong> Works on any order. Press <b>Run Animation</b> or <b>Step</b>.`;
+  });
+});
+
+document.getElementById("searchStepBtn").addEventListener("click", () => {
+  stopTimer();
+  if (!searchFrames.length) buildSearchFrames();
+  if (searchFrameIdx < searchFrames.length) {
+    renderSearch(searchFrames[searchFrameIdx++]);
+  }
+});
+
+document.getElementById("searchPlayBtn").addEventListener("click", () => {
+  stopTimer();
+  buildSearchFrames();
+  activeTimer = setInterval(() => {
+    if (searchFrameIdx >= searchFrames.length) { stopTimer(); return; }
+    renderSearch(searchFrames[searchFrameIdx++]);
+  }, 650);
+});
+
+document.getElementById("searchResetBtn").addEventListener("click", () => {
+  stopTimer();
+  searchFrames = [];
+  searchFrameIdx = 0;
+  renderSearch();
+});
+
+document.getElementById("searchRandBtn").addEventListener("click", () => {
+  stopTimer();
+  const s = new Set();
+  while (s.size < 9) s.add(Math.floor(Math.random() * 88 + 10));
+  searchArr = Array.from(s);
+  if (searchMode === "binary") searchArr.sort((a, b) => a - b);
+  document.getElementById("searchTarget").value = searchArr[Math.floor(Math.random() * searchArr.length)];
+  searchFrames = [];
+  searchFrameIdx = 0;
+  renderSearch();
+});
+renderSearch();
+
+// =========================================================================
+// 4. SORTING (Bubble, Selection, Insertion, Merge, Quick)
+// =========================================================================
+let sortArr = [72, 65, 90, 58, 81, 42, 69, 35, 84, 51];
+let sortFrames = [];
+let sortIdx = 0;
+
+const sortAnalogies = {
+  bubble: "<b>Bubble Sort:</b> Compares adjacent neighbors and swaps them if out of order. After each pass, the largest remaining element bubbles to its final slot at the end.",
+  selection: "<b>Selection Sort:</b> Scans the unsorted region to find the smallest element, then makes just ONE swap to place it at the front of the unsorted region.",
+  insertion: "<b>Insertion Sort:</b> Like sorting playing cards in your hand — pick the next card (key) and shift larger sorted cards right until it fits.",
+  merge: "<b>Merge Sort (Divide &amp; Conquer):</b> Recursively splits the array in half until single elements remain, then merges sorted halves back together in guaranteed O(n log n).",
+  quick: "<b>Quick Sort (Divide &amp; Conquer):</b> Picks a pivot, partitions smaller values to its left and larger values to its right, then recursively sorts both sides in-place."
+};
+
+function generateSortFrames(algo, inputArr) {
+  const a = [...inputArr];
+  const frames = [];
+  let cmp = 0, swp = 0;
+  const snap = (comparing = [], swapping = [], sorted = [], pivot = [], msg = "") => {
+    frames.push({ arr: [...a], comparing, swapping, sorted: [...sorted], pivot, cmp, swp, msg });
+  };
+  const n = a.length;
+
+  if (algo === "bubble") {
+    const done = [];
+    for (let i = 0; i < n - 1; i++) {
+      for (let j = 0; j < n - 1 - i; j++) {
+        cmp++;
+        snap([j, j + 1], [], done, [], `Comparing ${a[j]} and ${a[j + 1]}`);
+        if (a[j] > a[j + 1]) {
+          [a[j], a[j + 1]] = [a[j + 1], a[j]];
+          swp++;
+          snap([], [j, j + 1], done, [], `Swapped ${a[j + 1]} and ${a[j]}`);
+        }
+      }
+      done.push(n - 1 - i);
+    }
+    done.push(0);
+    snap([], [], Array.from({ length: n }, (_, k) => k), [], "Bubble Sort complete!");
+  } else if (algo === "selection") {
+    const done = [];
+    for (let i = 0; i < n - 1; i++) {
+      let minI = i;
+      for (let j = i + 1; j < n; j++) {
+        cmp++;
+        snap([j, minI], [], done, [minI], `Scanning for minimum: comparing ${a[j]} with current min ${a[minI]}`);
+        if (a[j] < a[minI]) minI = j;
+      }
+      if (minI !== i) {
+        [a[i], a[minI]] = [a[minI], a[i]];
+        swp++;
+        snap([], [i, minI], done, [], `Placed smallest value ${a[i]} into index ${i}`);
+      }
+      done.push(i);
+    }
+    snap([], [], Array.from({ length: n }, (_, k) => k), [], "Selection Sort complete!");
+  } else if (algo === "insertion") {
+    for (let i = 1; i < n; i++) {
+      const key = a[i];
+      let j = i - 1;
+      snap([i], [], Array.from({ length: i }, (_, k) => k), [i], `Picked key = ${key} to insert into sorted left side`);
+      while (j >= 0 && a[j] > key) {
+        cmp++;
+        a[j + 1] = a[j];
+        swp++;
+        snap([j], [j + 1], [], [j], `Shifted ${a[j]} right to make room for key ${key}`);
+        j--;
+      }
+      if (j >= 0) cmp++;
+      a[j + 1] = key;
+      snap([], [j + 1], Array.from({ length: i + 1 }, (_, k) => k), [], `Inserted key ${key} at index ${j + 1}`);
+    }
+    snap([], [], Array.from({ length: n }, (_, k) => k), [], "Insertion Sort complete!");
+  } else if (algo === "merge") {
+    function msort(l, r) {
+      if (l >= r) return;
+      const m = Math.floor((l + r) / 2);
+      msort(l, m);
+      msort(m + 1, r);
+      const left = a.slice(l, m + 1), right = a.slice(m + 1, r + 1);
+      let i = 0, j = 0, k = l;
+      while (i < left.length && j < right.length) {
+        cmp++;
+        snap([l + i, m + 1 + j], [], [], [], `Merging halves [${l}..${m}] and [${m + 1}..${r}]: ${left[i]} vs ${right[j]}`);
+        if (left[i] <= right[j]) { a[k] = left[i++]; }
+        else { a[k] = right[j++]; }
+        swp++;
+        snap([], [k], [], [], `Wrote ${a[k]} into position ${k}`);
+        k++;
+      }
+      while (i < left.length) { a[k] = left[i++]; swp++; snap([], [k], [], [], `Copying remaining ${a[k]} to ${k}`); k++; }
+      while (j < right.length) { a[k] = right[j++]; swp++; snap([], [k], [], [], `Copying remaining ${a[k]} to ${k}`); k++; }
+    }
+    msort(0, n - 1);
+    snap([], [], Array.from({ length: n }, (_, k) => k), [], "Merge Sort complete!");
+  } else if (algo === "quick") {
+    const done = [];
+    function qsort(lo, hi) {
+      if (lo < hi) {
+        const pivotVal = a[hi];
+        let i = lo - 1;
+        for (let j = lo; j < hi; j++) {
+          cmp++;
+          snap([j, hi], [], done, [hi], `Pivot = ${pivotVal}: checking ${a[j]} <= ${pivotVal}`);
+          if (a[j] <= pivotVal) {
+            i++;
+            if (i !== j) {
+              [a[i], a[j]] = [a[j], a[i]];
+              swp++;
+              snap([], [i, j], done, [hi], `Swapped ${a[i]} into smaller-than-pivot side`);
+            }
+          }
+        }
+        [a[i + 1], a[hi]] = [a[hi], a[i + 1]];
+        swp++;
+        done.push(i + 1);
+        snap([], [i + 1, hi], done, [i + 1], `Pivot ${pivotVal} locked at final index ${i + 1}`);
+        qsort(lo, i);
+        qsort(i + 2, hi);
+      } else if (lo === hi) {
+        done.push(lo);
+      }
+    }
+    qsort(0, n - 1);
+    snap([], [], Array.from({ length: n }, (_, k) => k), [], "Quick Sort complete!");
+  }
+  return frames;
+}
+
+function renderSortFrame(frame) {
+  const stage = document.getElementById("sortStage");
+  const arr = frame ? frame.arr : sortArr;
+  const maxV = Math.max(...arr, 10);
+  stage.innerHTML = arr.map((v, i) => {
+    let cls = "";
+    if (frame) {
+      if (frame.sorted.includes(i)) cls = "sorted";
+      if (frame.pivot.includes(i)) cls = "pivot";
+      if (frame.comparing.includes(i)) cls = "comparing";
+      if (frame.swapping.includes(i)) cls = "swapping";
+    }
+    const h = Math.round((v / maxV) * 185);
+    return `<div class="bar-col">
+      <div class="bar-val">${v}</div>
+      <div class="bar ${cls}" style="height:${h}px;"></div>
+    </div>`;
+  }).join("");
+  document.getElementById("sortCmp").textContent = frame ? frame.cmp : 0;
+  document.getElementById("sortSwp").textContent = frame ? frame.swp : 0;
+  document.getElementById("sortStepCount").textContent = `${sortIdx} / ${sortFrames.length}`;
+  if (frame) document.getElementById("sortNarration").innerHTML = `<strong>Live Trace:</strong> ${frame.msg}`;
+}
+
+function prepareSort() {
+  stopTimer();
+  const algo = document.getElementById("sortAlgo").value;
+  document.getElementById("sortAnalogy").innerHTML = sortAnalogies[algo];
+  sortFrames = generateSortFrames(algo, sortArr);
+  sortIdx = 0;
+  renderSortFrame(null);
+}
+
+document.getElementById("sortAlgo").addEventListener("change", prepareSort);
+document.getElementById("sortPlayBtn").addEventListener("click", () => {
+  if (!sortFrames.length || sortIdx >= sortFrames.length) prepareSort();
+  stopTimer();
+  const delay = 880 - Number(document.getElementById("sortSpeed").value);
+  activeTimer = setInterval(() => {
+    if (sortIdx >= sortFrames.length) { stopTimer(); return; }
+    renderSortFrame(sortFrames[sortIdx++]);
+  }, Math.max(60, delay));
+});
+document.getElementById("sortStepBtn").addEventListener("click", () => {
+  stopTimer();
+  if (!sortFrames.length) prepareSort();
+  if (sortIdx < sortFrames.length) renderSortFrame(sortFrames[sortIdx++]);
+});
+document.getElementById("sortPauseBtn").addEventListener("click", stopTimer);
+document.getElementById("sortRandBtn").addEventListener("click", () => {
+  sortArr = Array.from({ length: 10 }, () => Math.floor(Math.random() * 82 + 15));
+  prepareSort();
+});
+prepareSort();
+
+// =========================================================================
+// 5. STACK & INFIX-TO-POSTFIX
+// =========================================================================
+const STACK_CAP = 6;
+let stackItems = ["Ali", "Sara", "Bilal"];
+
+function renderStack() {
+  const well = document.getElementById("stackWell");
+  let html = "";
+  for (let i = 0; i < STACK_CAP; i++) {
+    const filled = i < stackItems.length;
+    const isTop = i === stackItems.length - 1;
+    html += `<div class="stack-slot ${filled ? "filled" : ""} ${isTop ? "top-slot" : ""}">
+      <span>${filled ? stackItems[i] : "(empty)"}</span>
+      <span style="font-size:0.74rem;opacity:0.85;">${isTop ? "&larr; TOP [" + i + "]" : "[" + i + "]"}</span>
+    </div>`;
+  }
+  well.innerHTML = html;
+  document.getElementById("stackTopLbl").textContent = stackItems.length - 1;
+  document.getElementById("stackStateLbl").textContent =
+    stackItems.length === 0 ? "Empty (Underflow Risk)" :
+    stackItems.length === STACK_CAP ? "Full (Overflow Risk)" : "Normal";
+}
+
+document.getElementById("stackPushBtn").addEventListener("click", () => {
+  const val = document.getElementById("stackInput").value.trim() || ("Item-" + (stackItems.length + 1));
+  if (stackItems.length >= STACK_CAP) {
+    document.getElementById("stackNarration").innerHTML = `<strong style="color:#ef4444;">Stack Overflow!</strong> Capacity (${STACK_CAP}) reached — cannot push <b>${val}</b>.`;
+    showToast("Stack Overflow!");
+    return;
+  }
+  stackItems.push(val);
+  document.getElementById("stackInput").value = "";
+  renderStack();
+  document.getElementById("stackNarration").innerHTML = `<strong>Push O(1):</strong> Incremented <code>top</code> to ${stackItems.length - 1} and pushed <b>${val}</b>.`;
+});
+
+document.getElementById("stackPopBtn").addEventListener("click", () => {
+  if (!stackItems.length) {
+    document.getElementById("stackNarration").innerHTML = `<strong style="color:#ef4444;">Stack Underflow!</strong> Stack is empty (<code>top = -1</code>), nothing to pop.`;
+    showToast("Stack Underflow!");
+    return;
+  }
+  const popped = stackItems.pop();
+  renderStack();
+  document.getElementById("stackNarration").innerHTML = `<strong>Pop O(1):</strong> Removed <b>${popped}</b> from top and decremented <code>top</code> to ${stackItems.length - 1}.`;
+});
+
+document.getElementById("stackPeekBtn").addEventListener("click", () => {
+  if (!stackItems.length) {
+    document.getElementById("stackNarration").innerHTML = `<strong style="color:#f59e0b;">Peek:</strong> Stack is empty.`;
+    return;
+  }
+  document.getElementById("stackNarration").innerHTML = `<strong>Peek O(1):</strong> Top element is <b>${stackItems[stackItems.length - 1]}</b> (nothing removed).`;
+});
+
+document.getElementById("stackClearBtn").addEventListener("click", () => {
+  stackItems = ["Ali", "Sara", "Bilal"];
+  renderStack();
+  document.getElementById("stackNarration").innerHTML = `<strong>Reset:</strong> Sample stack restored.`;
+});
+renderStack();
+
+// Stack subtabs
+document.querySelectorAll("[data-stack-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopTimer();
+    document.querySelectorAll("[data-stack-mode]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const m = btn.dataset.stackMode;
+    document.getElementById("stackBasicView").style.display = m === "basic" ? "block" : "none";
+    document.getElementById("stackPostfixView").style.display = m === "postfix" ? "block" : "none";
+  });
+});
+
+// Infix to Postfix Tracer
+let pfSteps = [];
+let pfIdx = 0;
+
+function prec(op) {
+  if (op === "*" || op === "/") return 2;
+  if (op === "+" || op === "-") return 1;
+  return 0;
+}
+
+function buildPostfixSteps(expr) {
+  const st = [];
+  let out = "";
+  const steps = [];
+  for (const ch of expr.replace(/\s+/g, "")) {
+    if (/[a-zA-Z0-9]/.test(ch)) {
+      out += ch;
+      steps.push({ sym: ch, act: "Operand -> output", st: [...st], out });
+    } else if (ch === "(") {
+      st.push(ch);
+      steps.push({ sym: ch, act: "Push '(' onto stack", st: [...st], out });
+    } else if (ch === ")") {
+      while (st.length && st[st.length - 1] !== "(") out += st.pop();
+      if (st.length) st.pop();
+      steps.push({ sym: ch, act: "Pop until '(' and discard brackets", st: [...st], out });
+    } else {
+      while (st.length && prec(st[st.length - 1]) >= prec(ch)) out += st.pop();
+      st.push(ch);
+      steps.push({ sym: ch, act: `Pop >= precedence, then push '${ch}'`, st: [...st], out });
+    }
+  }
+  while (st.length) out += st.pop();
+  steps.push({ sym: "END", act: "Pop remaining operators", st: [], out });
+  return steps;
+}
+
+function renderPfStep(step) {
+  document.getElementById("pfSym").textContent = step.sym;
+  document.getElementById("pfStackStr").textContent = step.st.length ? step.st.join(" ") : "empty";
+  document.getElementById("pfOutStr").textContent = step.out || "-";
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><b>${step.sym}</b></td><td>${step.act}</td><td><code>${step.st.join(" ") || "empty"}</code></td><td><b style="color:#22c55e;">${step.out}</b></td>`;
+  document.getElementById("pfTraceBody").appendChild(tr);
+  document.getElementById("pfNarration").innerHTML = `<strong>Symbol '${step.sym}':</strong> ${step.act} &rarr; Output: <b>${step.out}</b>`;
+}
+
+function resetPostfix() {
+  stopTimer();
+  pfSteps = buildPostfixSteps(document.getElementById("infixInput").value || "(A+B)*C-D");
+  pfIdx = 0;
+  document.getElementById("pfTraceBody").innerHTML = "";
+  document.getElementById("pfSym").textContent = "-";
+  document.getElementById("pfStackStr").textContent = "empty";
+  document.getElementById("pfOutStr").textContent = "-";
+}
+
+document.getElementById("postfixRunBtn").addEventListener("click", () => {
+  resetPostfix();
+  activeTimer = setInterval(() => {
+    if (pfIdx >= pfSteps.length) { stopTimer(); return; }
+    renderPfStep(pfSteps[pfIdx++]);
+  }, 500);
+});
+document.getElementById("postfixStepBtn").addEventListener("click", () => {
+  stopTimer();
+  if (!pfSteps.length) resetPostfix();
+  if (pfIdx < pfSteps.length) renderPfStep(pfSteps[pfIdx++]);
+});
+document.getElementById("postfixResetBtn").addEventListener("click", resetPostfix);
+resetPostfix();
+
+// =========================================================================
+// 6. QUEUES (Circular, Priority, Deque)
+// =========================================================================
+document.querySelectorAll("[data-q-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-q-mode]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const m = btn.dataset.qMode;
+    document.getElementById("qCircularView").style.display = m === "circular" ? "block" : "none";
+    document.getElementById("qPriorityView").style.display = m === "priority" ? "block" : "none";
+    document.getElementById("qDequeView").style.display = m === "deque" ? "block" : "none";
+  });
+});
+
+// Circular Queue
+const CQ_CAP = 6;
+let cqItems = ["Ali", "Sara", "Bilal", null, null, null];
+let cqFront = 0, cqRear = 2, cqCount = 3;
+
+function renderCQ() {
+  document.getElementById("cqFrontLbl").textContent = cqFront;
+  document.getElementById("cqRearLbl").textContent = cqRear;
+  document.getElementById("cqCountLbl").textContent = `${cqCount} / ${CQ_CAP}`;
+  const svg = document.getElementById("cqSvg");
+  const cx = 320, cy = 140, R = 96;
+  let out = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="6,6"/>`;
+  out += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">CIRCULAR</text>`;
+  out += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#38bdf8" font-size="11">count = ${cqCount}/${CQ_CAP}</text>`;
+
+  for (let i = 0; i < CQ_CAP; i++) {
+    const angle = (-Math.PI / 2) + (i * 2 * Math.PI / CQ_CAP);
+    const x = cx + R * Math.cos(angle);
+    const y = cy + R * Math.sin(angle);
+    const filled = cqItems[i] !== null;
+    const isF = cqCount > 0 && i === cqFront;
+    const isR = cqCount > 0 && i === cqRear;
+    const stroke = isF && isR ? "#ec4899" : isF ? "#22c55e" : isR ? "#f59e0b" : filled ? "#38bdf8" : "#475569";
+    const fill = filled ? "#1e293b" : "#0f172a";
+    out += `<circle cx="${x}" cy="${y}" r="28" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`;
+    out += `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="${filled ? "#fff" : "#64748b"}" font-size="11" font-weight="700">${filled ? cqItems[i] : "empty"}</text>`;
+    out += `<text x="${x}" y="${y + 41}" text-anchor="middle" fill="#94a3b8" font-size="10">[${i}]</text>`;
+
+    if (isF || isR) {
+      const lx = cx + (R + 46) * Math.cos(angle);
+      const ly = cy + (R + 46) * Math.sin(angle);
+      const tag = isF && isR ? "F / R" : isF ? "FRONT" : "REAR";
+      const col = isF && isR ? "#f472b6" : isF ? "#22c55e" : "#f59e0b";
+      out += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" fill="${col}" font-size="11" font-weight="800">${tag}</text>`;
+    }
+  }
+  svg.innerHTML = out;
+}
+
+document.getElementById("cqEnqBtn").addEventListener("click", () => {
+  if (cqCount === CQ_CAP) {
+    document.getElementById("cqNarration").innerHTML = `<strong style="color:#ef4444;">Queue Full!</strong> All ${CQ_CAP} slots are occupied.`;
+    showToast("Circular Queue Full!");
+    return;
+  }
+  const val = document.getElementById("cqVal").value.trim() || ("P" + Math.floor(Math.random() * 90 + 10));
+  cqRear = (cqRear + 1) % CQ_CAP;
+  cqItems[cqRear] = val;
+  cqCount++;
+  document.getElementById("cqVal").value = "";
+  renderCQ();
+  document.getElementById("cqNarration").innerHTML = `<strong>Enqueue O(1):</strong> <code>rear = (rear + 1) % ${CQ_CAP} = ${cqRear}</code> &rarr; placed <b>${val}</b> in slot [${cqRear}].`;
+});
+
+document.getElementById("cqDeqBtn").addEventListener("click", () => {
+  if (cqCount === 0) {
+    document.getElementById("cqNarration").innerHTML = `<strong style="color:#ef4444;">Queue Empty!</strong> Nothing to dequeue.`;
+    showToast("Circular Queue Empty!");
+    return;
+  }
+  const served = cqItems[cqFront];
+  cqItems[cqFront] = null;
+  const oldF = cqFront;
+  cqFront = (cqFront + 1) % CQ_CAP;
+  cqCount--;
+  renderCQ();
+  document.getElementById("cqNarration").innerHTML = `<strong>Dequeue O(1):</strong> Served <b>${served}</b> from slot [${oldF}], moved <code>front</code> to [${cqFront}].`;
+});
+
+document.getElementById("cqResetBtn").addEventListener("click", () => {
+  cqItems = ["Ali", "Sara", "Bilal", null, null, null];
+  cqFront = 0; cqRear = 2; cqCount = 3;
+  renderCQ();
+});
+renderCQ();
+
+// Priority Queue
+let pqItems = [
+  { name: "Sara", prio: 1 },
+  { name: "Ali", prio: 2 },
+  { name: "Bilal", prio: 3 },
+  { name: "Ayesha", prio: 1 }
+];
+
+function renderPQ() {
+  const stage = document.getElementById("pqStage");
+  const lanes = [
+    { p: 1, title: "P1: Urgent", cls: "p1" },
+    { p: 2, title: "P2: Normal", cls: "p2" },
+    { p: 3, title: "P3: Low", cls: "p3" }
+  ];
+  stage.innerHTML = lanes.map(l => {
+    const items = pqItems.filter(it => it.prio === l.p);
+    const chips = items.length
+      ? items.map(it => `<span class="hash-chip">${it.name}</span>`).join(" &rarr; ")
+      : `<span style="color:#64748b;font-size:0.82rem;">(empty)</span>`;
+    return `<div class="prio-lane"><span class="prio-tag ${l.cls}">${l.title}</span><div>${chips}</div></div>`;
+  }).join("");
+}
+
+document.getElementById("pqEnqBtn").addEventListener("click", () => {
+  const name = document.getElementById("pqVal").value.trim() || ("Task-" + (pqItems.length + 1));
+  const prio = Number(document.getElementById("pqPrio").value);
+  pqItems.push({ name, prio });
+  document.getElementById("pqVal").value = "";
+  renderPQ();
+  document.getElementById("pqNarration").innerHTML = `<strong>Enqueued:</strong> Added <b>${name}</b> with Priority <b>P${prio}</b>.`;
+});
+
+document.getElementById("pqDeqBtn").addEventListener("click", () => {
+  if (!pqItems.length) { showToast("Priority Queue Empty!"); return; }
+  let best = 0;
+  for (let i = 1; i < pqItems.length; i++) {
+    if (pqItems[i].prio < pqItems[best].prio) best = i;
+  }
+  const served = pqItems.splice(best, 1)[0];
+  renderPQ();
+  document.getElementById("pqNarration").innerHTML = `<strong>Served Highest Priority:</strong> Dequeued <b>${served.name}</b> (P${served.prio}) — earlier arrivals break equal-priority ties.`;
+});
+
+document.getElementById("pqResetBtn").addEventListener("click", () => {
+  pqItems = [{ name: "Sara", prio: 1 }, { name: "Ali", prio: 2 }, { name: "Bilal", prio: 3 }, { name: "Ayesha", prio: 1 }];
+  renderPQ();
+});
+renderPQ();
+
+// Deque
+let dqItems = ["A", "B", "C"];
+function renderDQ(hlIdx = -1) {
+  const stage = document.getElementById("dqStage");
+  if (!dqItems.length) {
+    stage.innerHTML = `<div style="color:#64748b;padding:24px;">Deque is empty — add from Front or Rear!</div>`;
+    return;
+  }
+  stage.innerHTML = dqItems.map((v, i) => {
+    const ptr = i === 0 && i === dqItems.length - 1 ? "FRONT/REAR" : i === 0 ? "FRONT" : i === dqItems.length - 1 ? "REAR" : "";
+    return `<div class="mem-cell">
+      <div class="mem-ptr">${ptr}</div>
+      <div class="mem-box ${i === hlIdx ? "hl-found" : ""}">${v}</div>
+      <div class="mem-idx">[${i}]</div>
+    </div>`;
+  }).join("");
+}
+document.getElementById("dqAddFront").addEventListener("click", () => {
+  const v = document.getElementById("dqVal").value.trim() || ("F" + (dqItems.length + 1));
+  dqItems.unshift(v);
+  document.getElementById("dqVal").value = "";
+  renderDQ(0);
+  document.getElementById("dqNarration").innerHTML = `<strong>Add Front O(1):</strong> Inserted <b>${v}</b> at the Front end.`;
+});
+document.getElementById("dqAddRear").addEventListener("click", () => {
+  const v = document.getElementById("dqVal").value.trim() || ("R" + (dqItems.length + 1));
+  dqItems.push(v);
+  document.getElementById("dqVal").value = "";
+  renderDQ(dqItems.length - 1);
+  document.getElementById("dqNarration").innerHTML = `<strong>Add Rear O(1):</strong> Inserted <b>${v}</b> at the Rear end.`;
+});
+document.getElementById("dqRemFront").addEventListener("click", () => {
+  if (!dqItems.length) { showToast("Deque is empty"); return; }
+  const r = dqItems.shift();
+  renderDQ();
+  document.getElementById("dqNarration").innerHTML = `<strong>Remove Front O(1):</strong> Removed <b>${r}</b> from the Front.`;
+});
+document.getElementById("dqRemRear").addEventListener("click", () => {
+  if (!dqItems.length) { showToast("Deque is empty"); return; }
+  const r = dqItems.pop();
+  renderDQ();
+  document.getElementById("dqNarration").innerHTML = `<strong>Remove Rear O(1):</strong> Removed <b>${r}</b> from the Rear.`;
+});
+document.getElementById("dqReset").addEventListener("click", () => { dqItems = ["A", "B", "C"]; renderDQ(); });
+renderDQ();
+
+// =========================================================================
+// 7. HEAPS (Max Heap & Min Heap)
+// =========================================================================
+let heapMode = "max";
+let heapData = [50, 30, 40, 10, 20, 35];
+
+function heapCmp(a, b) { return heapMode === "max" ? a > b : a < b; }
+
+function heapifyUp(idx) {
+  while (idx > 0) {
+    const p = Math.floor((idx - 1) / 2);
+    if (heapCmp(heapData[idx], heapData[p])) {
+      [heapData[idx], heapData[p]] = [heapData[p], heapData[idx]];
+      idx = p;
+    } else break;
+  }
+  return idx;
+}
+
+function heapifyDown(idx) {
+  const n = heapData.length;
+  while (true) {
+    let best = idx;
+    const l = 2 * idx + 1, r = 2 * idx + 2;
+    if (l < n && heapCmp(heapData[l], heapData[best])) best = l;
+    if (r < n && heapCmp(heapData[r], heapData[best])) best = r;
+    if (best !== idx) {
+      [heapData[idx], heapData[best]] = [heapData[best], heapData[idx]];
+      idx = best;
+    } else break;
+  }
+}
+
+function rebuildHeap() {
+  const vals = [...heapData];
+  heapData = [];
+  for (const v of vals) {
+    heapData.push(v);
+    heapifyUp(heapData.length - 1);
+  }
+}
+
+function renderHeap(hlIdx = -1) {
+  const svg = document.getElementById("heapSvg");
+  const W = 680;
+  let edges = "", nodes = "";
+  const coords = [];
+  for (let i = 0; i < heapData.length; i++) {
+    const level = Math.floor(Math.log2(i + 1));
+    const levelStart = Math.pow(2, level) - 1;
+    const posInLevel = i - levelStart;
+    const countInLevel = Math.pow(2, level);
+    const x = (W / (countInLevel + 1)) * (posInLevel + 1);
+    const y = 34 + level * 64;
+    coords.push({ x, y });
+    if (i > 0) {
+      const p = Math.floor((i - 1) / 2);
+      edges += `<line x1="${coords[p].x}" y1="${coords[p].y}" x2="${x}" y2="${y}" stroke="#475569" stroke-width="2"/>`;
+    }
+  }
+  for (let i = 0; i < heapData.length; i++) {
+    const { x, y } = coords[i];
+    const isRoot = i === 0;
+    const fill = i === hlIdx ? "#22c55e" : isRoot ? "#db2777" : "#1e293b";
+    const stroke = i === hlIdx ? "#86efac" : isRoot ? "#f472b6" : "#38bdf8";
+    nodes += `<circle cx="${x}" cy="${y}" r="21" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`;
+    nodes += `<text x="${x}" y="${y + 5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${heapData[i]}</text>`;
+    nodes += `<text x="${x}" y="${y - 25}" text-anchor="middle" fill="#94a3b8" font-size="10">[${i}]</text>`;
+  }
+  svg.innerHTML = edges + nodes;
+
+  document.getElementById("heapArrayRow").innerHTML = heapData.map((v, i) => `
+    <div class="mem-cell">
+      <div class="mem-box ${i === hlIdx ? "hl-found" : i === 0 ? "hl-shift" : ""}" style="min-width:46px;height:42px;font-size:0.9rem;">${v}</div>
+      <div class="mem-idx">[${i}]</div>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll("[data-heap-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-heap-mode]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    heapMode = btn.dataset.heapMode;
+    rebuildHeap();
+    renderHeap(0);
+    document.getElementById("heapNarration").innerHTML = `<strong>Switched to ${heapMode === "max" ? "Max" : "Min"} Heap:</strong> Root is now <b>${heapData[0]}</b>.`;
+  });
+});
+
+document.getElementById("heapInsertBtn").addEventListener("click", () => {
+  if (heapData.length >= 15) { showToast("Max 15 nodes for clean display"); return; }
+  const raw = document.getElementById("heapVal").value.trim();
+  const v = raw === "" ? Math.floor(Math.random() * 85 + 5) : Number(raw);
+  heapData.push(v);
+  const finalIdx = heapifyUp(heapData.length - 1);
+  document.getElementById("heapVal").value = "";
+  renderHeap(finalIdx);
+  document.getElementById("heapNarration").innerHTML = `<strong>Inserted ${v}:</strong> Appended at end, then heapified up to index <code>[${finalIdx}]</code> in O(log n).`;
+});
+
+document.getElementById("heapExtractBtn").addEventListener("click", () => {
+  if (!heapData.length) { showToast("Heap is empty"); return; }
+  const root = heapData[0];
+  const last = heapData.pop();
+  if (heapData.length) {
+    heapData[0] = last;
+    heapifyDown(0);
+  }
+  renderHeap(0);
+  document.getElementById("heapNarration").innerHTML = `<strong>Extracted Root (${root}):</strong> Moved last element (${last}) to root and ran heapify-down to restore heap property.`;
+});
+
+document.getElementById("heapResetBtn").addEventListener("click", () => {
+  heapData = heapMode === "max" ? [50, 30, 40, 10, 20, 35] : [10, 20, 15, 30, 25, 40];
+  renderHeap();
+});
+renderHeap();
+
+// =========================================================================
+// 8. HASHING (Separate Chaining & Linear Probing)
+// =========================================================================
+let hashSize = 7;
+let chainTable = [];
+let probeTable = [];
+
+function initHashTables(sample = true) {
+  hashSize = Number(document.getElementById("hashSize").value);
+  chainTable = Array.from({ length: hashSize }, () => []);
+  probeTable = Array(hashSize).fill(null);
+  if (sample) {
+    [15, 22, 9, 30, 12].forEach(k => insertHashKey(k, true));
+  }
+  renderHashTables();
+}
+
+function insertHashKey(key, silent = false) {
+  const slot = ((key % hashSize) + hashSize) % hashSize;
+  const hadCollision = chainTable[slot].length > 0;
+  chainTable[slot].push(key);
+
+  let pIdx = slot;
+  let probes = 0;
+  let probeFull = false;
+  while (probeTable[pIdx] !== null) {
+    pIdx = (pIdx + 1) % hashSize;
+    probes++;
+    if (probes >= hashSize) { probeFull = true; break; }
+  }
+  if (!probeFull) probeTable[pIdx] = key;
+
+  if (!silent) {
+    renderHashTables(slot, probeFull ? -1 : pIdx);
+    document.getElementById("hashNarration").innerHTML =
+      `<strong>Key ${key}:</strong> <code>${key} % ${hashSize} = ${slot}</code>. ` +
+      (hadCollision ? `<span style="color:#f59e0b;">Collision at slot ${slot}!</span> Chaining appended to slot ${slot}; ` : `No collision at slot ${slot}; `) +
+      (probeFull ? `<span style="color:#ef4444;">Linear Probing table is FULL!</span>` : `Linear Probing placed key at slot <b>${pIdx}</b> (${probes} probe(s)).`);
+  }
+}
+
+function renderHashTables(hlChain = -1, hlProbe = -1) {
+  document.getElementById("chainTableStage").innerHTML = chainTable.map((bucket, i) => `
+    <div class="hash-row">
+      <div class="hash-slot-idx" style="${i === hlChain ? "border-color:#22c55e;color:#22c55e;" : ""}">${i}</div>
+      <div class="hash-bucket">
+        ${bucket.length ? bucket.map((k, idx) => `<span class="hash-chip ${idx > 0 ? "collision" : ""}">${k}</span>`).join(" &rarr; ") : `<span style="color:#475569;">[]</span>`}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("probeTableStage").innerHTML = probeTable.map((val, i) => `
+    <div class="hash-row">
+      <div class="hash-slot-idx" style="${i === hlProbe ? "border-color:#22c55e;color:#22c55e;" : ""}">${i}</div>
+      <div class="hash-bucket">
+        ${val !== null ? `<span class="hash-chip ${i === hlProbe ? "collision" : ""}">${val}</span>` : `<span style="color:#475569;">None</span>`}
+      </div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("hashSize").addEventListener("change", () => initHashTables(true));
+document.getElementById("hashInsertBtn").addEventListener("click", () => {
+  const raw = document.getElementById("hashKey").value.trim();
+  const k = raw === "" ? Math.floor(Math.random() * 50 + 1) : Number(raw);
+  insertHashKey(k, false);
+  document.getElementById("hashKey").value = "";
+});
+document.getElementById("hashSearchBtn").addEventListener("click", () => {
+  const k = Number(document.getElementById("hashKey").value);
+  if (Number.isNaN(k)) { showToast("Enter a numeric key to search"); return; }
+  const slot = ((k % hashSize) + hashSize) % hashSize;
+  const inChain = chainTable[slot].includes(k);
+  let pIdx = slot, steps = 0, foundProbe = -1;
+  while (probeTable[pIdx] !== null && steps < hashSize) {
+    if (probeTable[pIdx] === k) { foundProbe = pIdx; break; }
+    pIdx = (pIdx + 1) % hashSize;
+    steps++;
+  }
+  renderHashTables(inChain ? slot : -1, foundProbe);
+  document.getElementById("hashNarration").innerHTML = inChain
+    ? `<strong style="color:#22c55e;">Found ${k}!</strong> Hash <code>${k} % ${hashSize} = ${slot}</code> &rarr; found in Chaining slot ${slot}` + (foundProbe !== -1 ? ` and Linear Probing slot ${foundProbe}.` : ".")
+    : `<strong style="color:#ef4444;">Not Found:</strong> Key <b>${k}</b> (slot ${slot}) is not in the table.`;
+});
+document.getElementById("hashResetBtn").addEventListener("click", () => initHashTables(true));
+document.getElementById("hashClearBtn").addEventListener("click", () => initHashTables(false));
+initHashTables(true);
+
+// =========================================================================
+// 9. BINARY SEARCH TREE (BST)
+// =========================================================================
+class BSTNode {
+  constructor(val) { this.val = val; this.left = null; this.right = null; }
+}
+let bstRoot = null;
+
+function bstInsertNode(node, val) {
+  if (!node) return new BSTNode(val);
+  if (val < node.val) node.left = bstInsertNode(node.left, val);
+  else node.right = bstInsertNode(node.right, val);
+  return node;
+}
+
+function bstCountNodes(node) {
+  return node ? 1 + bstCountNodes(node.left) + bstCountNodes(node.right) : 0;
+}
+
+function bstGetHeight(node) {
+  if (!node) return -1;
+  return 1 + Math.max(bstGetHeight(node.left), bstGetHeight(node.right));
+}
+
+function renderBST(activeVal = null, visitedSet = new Set()) {
+  const svg = document.getElementById("bstSvg");
+  document.getElementById("bstCount").textContent = bstCountNodes(bstRoot);
+  document.getElementById("bstHeight").textContent = Math.max(0, bstGetHeight(bstRoot));
+  if (!bstRoot) { svg.innerHTML = ""; return; }
+
+  let edges = "", nodes = "";
+  function draw(node, x, y, dx) {
+    if (!node) return;
+    if (node.left) {
+      const lx = x - dx, ly = y + 62;
+      edges += `<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#475569" stroke-width="2"/>`;
+      draw(node.left, lx, ly, Math.max(32, dx * 0.52));
+    }
+    if (node.right) {
+      const rx = x + dx, ry = y + 62;
+      edges += `<line x1="${x}" y1="${y}" x2="${rx}" y2="${ry}" stroke="#475569" stroke-width="2"/>`;
+      draw(node.right, rx, ry, Math.max(32, dx * 0.52));
+    }
+    const isAct = node.val === activeVal;
+    const isVis = visitedSet.has(node.val);
+    const fill = isAct ? "#f59e0b" : isVis ? "#16a34a" : "#1e293b";
+    const stroke = isAct ? "#fde68a" : isVis ? "#86efac" : "#38bdf8";
+    nodes += `<circle cx="${x}" cy="${y}" r="20" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`;
+    nodes += `<text x="${x}" y="${y + 5}" text-anchor="middle" fill="${isAct ? "#0b1120" : "#fff"}" font-size="13" font-weight="700">${node.val}</text>`;
+  }
+  draw(bstRoot, 350, 34, 155);
+  svg.innerHTML = edges + nodes;
+}
+
+function resetBST() {
+  stopTimer();
+  bstRoot = null;
+  [50, 30, 70, 20, 40, 60, 80].forEach(v => { bstRoot = bstInsertNode(bstRoot, v); });
+  document.getElementById("bstOut").textContent = "-";
+  renderBST();
+}
+
+function animateBSTOrder(order, label) {
+  stopTimer();
+  let i = 0;
+  const vis = new Set();
+  const out = [];
+  activeTimer = setInterval(() => {
+    if (i >= order.length) {
+      stopTimer();
+      renderBST(null, vis);
+      document.getElementById("bstNarration").innerHTML = `<strong>${label} Complete:</strong> <code>${out.join(" &rarr; ")}</code>`;
+      return;
+    }
+    const val = order[i++];
+    vis.add(val);
+    out.push(val);
+    document.getElementById("bstOut").textContent = out.join(", ");
+    renderBST(val, vis);
+    document.getElementById("bstNarration").innerHTML = `<strong>${label}:</strong> Visiting node <b>${val}</b>.`;
+  }, 550);
+}
+
+document.getElementById("bstInsertBtn").addEventListener("click", () => {
+  stopTimer();
+  const raw = document.getElementById("bstVal").value.trim();
+  const v = raw === "" ? Math.floor(Math.random() * 90 + 5) : Number(raw);
+  bstRoot = bstInsertNode(bstRoot, v);
+  document.getElementById("bstVal").value = "";
+  renderBST(v);
+  document.getElementById("bstNarration").innerHTML = `<strong>Inserted ${v}:</strong> Placed recursively following <code>&lt; left</code> / <code>&gt;= right</code>.`;
+});
+
+document.getElementById("bstSearchBtn").addEventListener("click", () => {
+  stopTimer();
+  const target = Number(document.getElementById("bstVal").value);
+  if (Number.isNaN(target)) { showToast("Enter a number to search"); return; }
+  const path = [];
+  let curr = bstRoot, found = false;
+  while (curr) {
+    path.push(curr.val);
+    if (target === curr.val) { found = true; break; }
+    curr = target < curr.val ? curr.left : curr.right;
+  }
+  let i = 0;
+  const vis = new Set();
+  activeTimer = setInterval(() => {
+    if (i >= path.length) {
+      stopTimer();
+      document.getElementById("bstNarration").innerHTML = found
+        ? `<strong style="color:#22c55e;">Found ${target}!</strong> Path: <code>${path.join(" &rarr; ")}</code> (${path.length} step(s)).`
+        : `<strong style="color:#ef4444;">Not Found:</strong> Reached <code>None</code> after checking <code>${path.join(" &rarr; ")}</code>.`;
+      return;
+    }
+    const v = path[i++];
+    vis.add(v);
+    renderBST(v, vis);
+  }, 550);
+});
+
+document.getElementById("bstInorderBtn").addEventListener("click", () => {
+  const arr = [];
+  (function go(n) { if (!n) return; go(n.left); arr.push(n.val); go(n.right); })(bstRoot);
+  animateBSTOrder(arr, "Inorder (Sorted)");
+});
+document.getElementById("bstPreorderBtn").addEventListener("click", () => {
+  const arr = [];
+  (function go(n) { if (!n) return; arr.push(n.val); go(n.left); go(n.right); })(bstRoot);
+  animateBSTOrder(arr, "Preorder");
+});
+document.getElementById("bstPostorderBtn").addEventListener("click", () => {
+  const arr = [];
+  (function go(n) { if (!n) return; go(n.left); go(n.right); arr.push(n.val); })(bstRoot);
+  animateBSTOrder(arr, "Postorder");
+});
+document.getElementById("bstResetBtn").addEventListener("click", resetBST);
+resetBST();
+
+// =========================================================================
+// 10. GRAPHS (Campus Adjacency List, BFS & DFS)
+// =========================================================================
+const graphNodes = [
+  { id: 0, name: "Main Gate", x: 95, y: 145 },
+  { id: 1, name: "Library", x: 245, y: 65 },
+  { id: 2, name: "CS Block", x: 245, y: 225 },
+  { id: 3, name: "Cafeteria", x: 425, y: 80 },
+  { id: 4, name: "Auditorium", x: 425, y: 220 },
+  { id: 5, name: "Hostel", x: 585, y: 145 }
+];
+const graphEdges = [[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[4,5]];
+const graphAdj = graphNodes.map(() => []);
+graphEdges.forEach(([u, v]) => { graphAdj[u].push(v); graphAdj[v].push(u); });
+
+// Populate start selector & adjacency list
+const gSelect = document.getElementById("graphStart");
+graphNodes.forEach(n => {
+  const opt = document.createElement("option");
+  opt.value = n.id;
+  opt.textContent = n.name;
+  gSelect.appendChild(opt);
+});
+document.getElementById("adjListView").innerHTML = graphNodes.map(n =>
+  `<div><b style="color:#38bdf8;">${n.name}</b> &rarr; ${graphAdj[n.id].map(nb => graphNodes[nb].name).join(", ")}</div>`
+).join("");
+
+function renderGraph(activeId = -1, visitedSet = new Set()) {
+  const svg = document.getElementById("graphSvg");
+  let html = "";
+  graphEdges.forEach(([u, v]) => {
+    const a = graphNodes[u], b = graphNodes[v];
+    const lit = visitedSet.has(u) && visitedSet.has(v);
+    html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${lit ? "#38bdf8" : "#475569"}" stroke-width="${lit ? 3 : 2}"/>`;
+  });
+  graphNodes.forEach(n => {
+    const isAct = n.id === activeId;
+    const isVis = visitedSet.has(n.id);
+    const fill = isAct ? "#f59e0b" : isVis ? "#16a34a" : "#1e293b";
+    const stroke = isAct ? "#fde68a" : isVis ? "#86efac" : "#38bdf8";
+    html += `<circle cx="${n.x}" cy="${n.y}" r="28" fill="${fill}" stroke="${stroke}" stroke-width="2.5"/>`;
+    html += `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${isAct ? "#0b1120" : "#fff"}" font-size="10.5" font-weight="700">${n.name}</text>`;
+  });
+  svg.innerHTML = html;
+}
+
+function animateGraph(steps, typeLabel) {
+  stopTimer();
+  document.getElementById("graphStructType").textContent = typeLabel;
+  let i = 0;
+  activeTimer = setInterval(() => {
+    if (i >= steps.length) { stopTimer(); return; }
+    const s = steps[i++];
+    renderGraph(s.active, s.visited);
+    document.getElementById("graphStructVal").textContent = s.struct.length ? s.struct.map(id => graphNodes[id].name).join(", ") : "empty";
+    document.getElementById("graphOrderVal").textContent = s.order.map(id => graphNodes[id].name).join(" -> ");
+    document.getElementById("graphNarration").innerHTML = `<strong>${typeLabel} Step ${i}:</strong> ${s.msg}`;
+  }, 700);
+}
+
+document.getElementById("graphBfsBtn").addEventListener("click", () => {
+  const start = Number(gSelect.value);
+  const visited = new Set([start]);
+  const q = [start];
+  const order = [];
+  const steps = [];
+  while (q.length) {
+    const u = q.shift();
+    order.push(u);
+    for (const nb of graphAdj[u]) {
+      if (!visited.has(nb)) {
+        visited.add(nb);
+        q.push(nb);
+      }
+    }
+    steps.push({ active: u, visited: new Set(visited), struct: [...q], order: [...order], msg: `Dequeued <b>${graphNodes[u].name}</b> and enqueued its unvisited neighbors.` });
+  }
+  animateGraph(steps, "Queue (BFS)");
+});
+
+document.getElementById("graphDfsBtn").addEventListener("click", () => {
+  const start = Number(gSelect.value);
+  const visited = new Set();
+  const order = [];
+  const callStack = [];
+  const steps = [];
+  function dfs(u) {
+    visited.add(u);
+    order.push(u);
+    callStack.push(u);
+    steps.push({ active: u, visited: new Set(visited), struct: [...callStack], order: [...order], msg: `Visited <b>${graphNodes[u].name}</b> — going as deep as possible before backtracking.` });
+    for (const nb of graphAdj[u]) {
+      if (!visited.has(nb)) dfs(nb);
+    }
+    callStack.pop();
+  }
+  dfs(start);
+  animateGraph(steps, "Recursion Stack (DFS)");
+});
+
+document.getElementById("graphResetBtn").addEventListener("click", () => {
+  stopTimer();
+  renderGraph();
+  document.getElementById("graphStructVal").textContent = "-";
+  document.getElementById("graphOrderVal").textContent = "-";
+  document.getElementById("graphNarration").innerHTML = `<strong>Reset:</strong> Select a start vertex and run BFS or DFS.`;
+});
+renderGraph();
+</script>
+</body>
+</html>

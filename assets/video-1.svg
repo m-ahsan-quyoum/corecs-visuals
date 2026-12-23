@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" width="360" height="450" role="img" aria-label="Instagram video cover: seeing a concept step by step">
+  <rect width="360" height="450" fill="#111111"/>
+  <g opacity="0.22" stroke="#60A5FA" stroke-width="1">
+    <line x1="0" y1="90" x2="360" y2="90"/>
+    <line x1="0" y1="180" x2="360" y2="180"/>
+    <line x1="0" y1="270" x2="360" y2="270"/>
+    <line x1="0" y1="360" x2="360" y2="360"/>
+    <line x1="90" y1="0" x2="90" y2="450"/>
+    <line x1="180" y1="0" x2="180" y2="450"/>
+    <line x1="270" y1="0" x2="270" y2="450"/>
+  </g>
+  <g stroke="#2563EB" stroke-width="3" stroke-linecap="round">
+    <line x1="90" y1="165" x2="180" y2="120"/>
+    <line x1="180" y1="120" x2="270" y2="185"/>
+    <line x1="180" y1="120" x2="145" y2="255"/>
+    <line x1="145" y1="255" x2="255" y2="275"/>
+  </g>
+  <circle cx="90" cy="165" r="14" fill="#FFFFFF"/>
+  <circle cx="180" cy="120" r="18" fill="#2563EB" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="270" cy="185" r="14" fill="#93C5FD"/>
+  <circle cx="145" cy="255" r="14" fill="#FFFFFF"/>
+  <circle cx="255" cy="275" r="14" fill="#93C5FD"/>
+  <text x="28" y="48" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#93C5FD" letter-spacing="0.06em">CORECS.VISUALS</text>
+  <text x="28" y="366" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#FFFFFF">Step-by-step</text>
+  <text x="28" y="396" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#FFFFFF">visual breakdown</text>
+  <rect x="28" y="414" width="64" height="4" rx="2" fill="#2563EB"/>
+</svg>
